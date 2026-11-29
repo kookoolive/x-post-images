@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/><title>76.4 和 76 不是两次提升</title><style>
+:root{--bg:#cddcf0;--ink:#0c4a6e;--accent:#d97706;--card:#f8fbff;--mute:#4d6380;--deep:#12161c;
+--sans:"Noto Sans CJK SC","Noto Sans SC",sans-serif;--mono:"Noto Sans Mono CJK SC","DejaVu Sans Mono",monospace;}
+*{box-sizing:border-box}html,body{margin:0;width:1500px;height:2000px;overflow:hidden;background:var(--bg)}
+.card{width:1500px;height:2000px;padding:32px 48px 34px;font-family:var(--sans);color:var(--deep);
+display:flex;flex-direction:column;justify-content:space-between;
+background:
+  radial-gradient(circle at 88% 6%,rgba(217,119,6,.22) 0 180px,transparent 520px),
+  radial-gradient(circle at 8% 96%,rgba(12,74,110,.18) 0 190px,transparent 540px),
+  repeating-linear-gradient(135deg,rgba(12,74,110,.06) 0 1px,transparent 1px 18px),
+  var(--bg);}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cap{font-family:var(--mono);font-size:18px;font-weight:900;letter-spacing:.1em;padding:8px 16px;border-radius:999px;background:var(--ink);color:#f8fbff}
+.cap.p{background:var(--accent);color:#14120c}
+.cap.o{background:transparent;border:2px solid rgba(12,74,110,.35);color:var(--ink)}
+.dates{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:16px;font-weight:800;letter-spacing:.04em;padding:5px 12px;border-radius:7px;background:rgba(12,74,110,.08);color:var(--ink)}
+h1{margin:0;font-size:62px;line-height:1.08;font-weight:900;letter-spacing:-.03em;color:var(--ink)}
+h1 em{font-style:normal;color:var(--ink);background:linear-gradient(transparent 62%,rgba(217,119,6,.45) 62%)}
+.hrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.strike{font-size:24px;font-weight:900;color:#5a4a38;text-decoration:line-through;text-decoration-thickness:4px;text-decoration-color:#b45309}
+.arrow{font-size:24px;font-weight:900;color:var(--ink)}
+.signal{font-size:24px;font-weight:900;background:var(--ink);color:#f8fbff;padding:6px 14px;border-radius:7px}
+.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rt{background:var(--card);border-radius:14px;padding:16px 18px;border-top:8px solid #b7c9e0}
+.rt.hot{border-top-color:var(--accent);border:3px solid var(--accent);border-top-width:8px}
+.rt .v{font-family:var(--mono);font-size:40px;font-weight:900;letter-spacing:-.04em;line-height:1.05;color:var(--ink)}
+.rt .n{margin-top:8px;font-size:24px;font-weight:900}
+.rt .d{margin-top:4px;font-size:17px;font-weight:700;color:var(--mute);line-height:1.35}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{background:var(--card);border-radius:14px;padding:16px 20px}
+.box .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.1em;color:var(--mute)}
+.box.now{border:3px solid var(--ink)}
+.box.now .k{color:var(--accent)}
+.box .t{margin-top:6px;font-size:28px;font-weight:900;line-height:1.3;color:var(--ink)}
+.box .d{margin-top:6px;font-size:20px;font-weight:700;color:var(--mute);line-height:1.4}
+.loops{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.lp{background:var(--card);border-radius:14px;padding:16px 18px}
+.lp .n{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.08em;color:var(--accent)}
+.lp .t{margin-top:4px;font-size:26px;font-weight:900;color:var(--ink)}
+.lp .d{margin-top:6px;font-size:18px;font-weight:700;line-height:1.4;color:var(--mute)}
+.factor{background:var(--card);border-radius:14px;padding:14px 18px;display:flex;gap:14px;align-items:flex-start;border-left:8px solid var(--ink)}
+.factor .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.1em;color:var(--ink);white-space:nowrap;padding-top:3px}
+.factor .d{font-size:20px;font-weight:700;line-height:1.45}
+.judge{background:var(--ink);color:#f8fbff;border-radius:14px;padding:16px 22px;border-left:10px solid var(--accent)}
+.judge .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.12em;color:#fbbf24}
+.judge .d{margin-top:6px;font-size:24px;font-weight:800;line-height:1.4}
+.tips .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.12em;color:var(--ink);margin-bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tip{background:var(--card);border-radius:12px;padding:14px 18px}
+.tip .n{font-family:var(--mono);font-size:16px;font-weight:900;color:var(--accent)}
+.tip .d{margin-top:5px;font-size:20px;font-weight:800;line-height:1.4;color:var(--ink)}
+.foot{background:var(--ink);color:#f8fbff;border-radius:14px;padding:16px 24px;font-size:24px;font-weight:800;line-height:1.4}
+</style></head><body><div class="card">
+  <div class="top">
+    <span class="cap">LIQUID AI</span>
+    <span class="cap p">D1.3-ULTRA</span>
+    <span class="cap o">DECISION INDEX 2.1 · 2026-11-28</span>
+  </div>
+  <div class="dates">
+    <span class="chip">决策模型，不是对话旗舰</span>
+    <span class="chip">官方 API · Console 可用</span>
+    <span class="chip">OpenRouter · Vercel 还是 soon</span>
+  </div>
+  <h1>决策模型新榜首，<em>76.4 和 76 不是两次提升</em></h1>
+  <div class="hrow">
+    <span class="strike">又拿下第一，分数再涨一截</span>
+    <span class="arrow">→</span>
+    <span class="signal">评测方写成 76，和 Bison 并列</span>
+  </div>
+  <div class="rates">
+    <div class="rt"><div class="v">76.4</div><div class="n">官方正文</div><div class="d">Liquid 帖写 Decision Index 2.1 得 76.4，排第一，从 d1-ultra 递归改进</div></div>
+    <div class="rt hot"><div class="v">76 并列</div><div class="n">评测方对外数字</div><div class="d">AA 帖和模型页写成 76，与 Bison 31B 并列第一，比上代高 1 分</div></div>
+    <div class="rt"><div class="v">$133</div><div class="n">每百万指数任务</div><div class="d">比 Bison 低 60%；不是输入单价打折，标价仍是 $0.042、输出不收费</div></div>
+  </div>
+  <div class="split">
+    <div class="box now"><div class="k">官方帖 · 76.4</div><div class="t">自己写成第一，用的是一位小数</div><div class="d">不要把「AA 核到了 76.4」写成事实。两个数字不要讲成两次提升。</div></div>
+    <div class="box"><div class="k">评测方 · 76</div><div class="t">整数上和 Bison 31B 打平</div><div class="d">模型页同样是 76，在 27 个模型里排第 1。检索时未见 AA 完整未进位表。</div></div>
+  </div>
+  <div class="loops">
+    <div class="lp"><div class="n">分项</div><div class="t">Paperclip 77</div><div class="d">决策模型里最高，比上代高 1 分；AA 私有基准，测决策和抽取。</div></div>
+    <div class="lp"><div class="n">分项</div><div class="t">Omniscience 66</div><div class="d">与 Gemini Decision 1 并列最高，比上代高 5 分。总分只高 1 分。</div></div>
+    <div class="lp"><div class="n">价目</div><div class="t">$0.042 / 百万输入</div><div class="d">输出不收费，和 d1.2-ultra 一样。中位时延 191ms，只比中位快 1ms。</div></div>
+  </div>
+  <div class="factor">
+    <div class="k">读数边界</div>
+    <div class="d">上下文在评测帖里是 64K，模型页是 66k，不要合成一个精确数。音频抽取和起止时间是官方自述，AA 只写了文本和图像。文档和博客检索时仍列着 d1.2-ultra。</div>
+  </div>
+  <div class="judge">
+    <div class="k">判断</div>
+    <div class="d">先把两处数字分开读，再决定要不要换默认模型。低 60% 比的是跑完这套指数的账单，不是价目表降价。</div>
+  </div>
+  <div class="tips">
+    <div class="k">我的建议</div>
+    <div class="grid">
+      <div class="tip"><div class="n">01</div><div class="d">写榜首时同时写上：官方 76.4，评测方 76，与 Bison 并列</div></div>
+      <div class="tip"><div class="n">02</div><div class="d">写低 60% 时带上分母：每百万指数任务 133 美元，对比 Bison</div></div>
+      <div class="tip"><div class="n">03</div><div class="d">上下文不要写成一个确定的数；评测帖 64K，模型页 66k</div></div>
+      <div class="tip"><div class="n">04</div><div class="d">文档和 OpenRouter / Vercel 还没跟上之前，默认路由先钉官方 API</div></div>
+    </div>
+  </div>
+  <div class="foot">这是决策模型，不是新的对话旗舰。判断要从生成文本里拆出来；换模型之前，先确认名字、渠道和任务类型都对得上。</div>
+</div></body></html>
