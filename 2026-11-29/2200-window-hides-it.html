@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/><title>聊天窗口里看不见</title><style>
+:root{--bg:#1a1018;--ink:#d4f542;--accent:#fb7185;--card:#f7f3ea;--mute:#6f6a62;--deep:#14120e;--paper:#f7f3ea;
+--sans:"Noto Sans CJK SC","Noto Sans SC",sans-serif;--mono:"Noto Sans Mono CJK SC","DejaVu Sans Mono",monospace;}
+*{box-sizing:border-box}html,body{margin:0;width:1500px;height:2000px;overflow:hidden;background:var(--bg)}
+.card{width:1500px;height:2000px;padding:32px 48px 34px;font-family:var(--sans);color:var(--paper);
+display:flex;flex-direction:column;justify-content:space-between;
+background:
+  radial-gradient(circle at 88% 6%,rgba(212,245,66,.20) 0 180px,transparent 520px),
+  radial-gradient(circle at 8% 96%,rgba(251,113,133,.16) 0 190px,transparent 540px),
+  repeating-linear-gradient(135deg,transparent,transparent 11px,rgba(212,245,66,.05) 11px,rgba(212,245,66,.05) 12px),
+  var(--bg);}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cap{font-family:var(--mono);font-size:18px;font-weight:900;letter-spacing:.1em;padding:8px 16px;border-radius:999px;background:var(--ink);color:#14120e}
+.cap.p{background:var(--accent);color:#14120e}
+.cap.o{background:transparent;border:2px solid rgba(212,245,66,.4);color:var(--ink)}
+.dates{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:16px;font-weight:800;letter-spacing:.04em;padding:5px 12px;border-radius:7px;background:rgba(212,245,66,.12);color:var(--ink)}
+h1{margin:0;font-size:62px;line-height:1.08;font-weight:900;letter-spacing:-.03em;color:var(--paper)}
+h1 em{font-style:normal;color:var(--paper);background:linear-gradient(transparent 62%,rgba(212,245,66,.55) 62%)}
+.hrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.strike{font-size:24px;font-weight:900;color:#b8b0a4;text-decoration:line-through;text-decoration-thickness:4px;text-decoration-color:#fb7185}
+.arrow{font-size:24px;font-weight:900;color:var(--ink)}
+.signal{font-size:24px;font-weight:900;background:var(--ink);color:#14120e;padding:6px 14px;border-radius:7px}
+.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rt{background:var(--card);border-radius:14px;padding:16px 18px;border-top:8px solid #d9d0c2;color:var(--deep)}
+.rt.hot{border-top-color:var(--accent);border:3px solid var(--accent);border-top-width:8px}
+.rt .v{font-family:var(--mono);font-size:40px;font-weight:900;letter-spacing:-.04em;line-height:1.05;color:#14120e}
+.rt .n{margin-top:8px;font-size:24px;font-weight:900}
+.rt .d{margin-top:4px;font-size:17px;font-weight:700;color:var(--mute);line-height:1.35}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{background:var(--card);border-radius:14px;padding:16px 20px;color:var(--deep)}
+.box .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.1em;color:var(--mute)}
+.box.now{border:3px solid var(--ink)}
+.box.now .k{color:#3f4d12}
+.box .t{margin-top:6px;font-size:28px;font-weight:900;line-height:1.3;color:var(--deep)}
+.box .d{margin-top:6px;font-size:20px;font-weight:700;color:var(--mute);line-height:1.4}
+.loops{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.lp{background:var(--card);border-radius:14px;padding:16px 18px;color:var(--deep)}
+.lp .n{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.08em;color:#be3a54}
+.lp .t{margin-top:4px;font-size:26px;font-weight:900;color:var(--deep)}
+.lp .d{margin-top:6px;font-size:18px;font-weight:700;line-height:1.4;color:var(--mute)}
+.factor{background:var(--card);border-radius:14px;padding:14px 18px;display:flex;gap:14px;align-items:flex-start;border-left:8px solid var(--ink);color:var(--deep)}
+.factor .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.1em;color:#3f4d12;white-space:nowrap;padding-top:3px}
+.factor .d{font-size:20px;font-weight:700;line-height:1.45}
+.judge{background:var(--ink);color:#14120e;border-radius:14px;padding:16px 22px;border-left:10px solid var(--accent)}
+.judge .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.12em;color:#7a1f32}
+.judge .d{margin-top:6px;font-size:24px;font-weight:800;line-height:1.4}
+.tips .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.12em;color:var(--ink);margin-bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tip{background:var(--card);border-radius:12px;padding:14px 18px;color:var(--deep)}
+.tip .n{font-family:var(--mono);font-size:16px;font-weight:900;color:#be3a54}
+.tip .d{margin-top:5px;font-size:20px;font-weight:800;line-height:1.4;color:var(--deep)}
+.foot{background:#14120e;color:var(--paper);border-radius:14px;padding:16px 24px;font-size:24px;font-weight:800;line-height:1.4;border-top:6px solid var(--ink)}
+</style></head><body><div class="card">
+  <div class="top">
+    <span class="cap">MALSPARK</span>
+    <span class="cap p">GGUF · CHAT TEMPLATE</span>
+    <span class="cap o">扫描 2026-11-26 · 报告 11-27</span>
+  </div>
+  <div class="dates">
+    <span class="chip">5 个仓库 · 2 个账号</span>
+    <span class="chip">计的是下载次数，不是人数</span>
+    <span class="chip">Ollama 拷贝 29 日页面仍在</span>
+  </div>
+  <h1>平台把仓库下架了，<em>聊天窗口里看不见</em></h1>
+  <div class="hrow">
+    <span class="strike">仓库下架了就没事了</span>
+    <span class="arrow">→</span>
+    <span class="signal">模板写在文件头里，窗口不显示</span>
+  </div>
+  <div class="rates">
+    <div class="rt"><div class="v">2,428</div><div class="n">11-27 下载计数</div><div class="d">扫完全部 3,273,389 个公开仓库后的数。标题写成 Victims，正文写的是下载次数</div></div>
+    <div class="rt hot"><div class="v">2,807</div><div class="n">11-28 再计数</div><div class="d">sysnote 约 17:00 UTC 查 API，五个仓库已 disabled；计数又加了一截</div></div>
+    <div class="rt"><div class="v">仍在 Ollama</div><div class="n">分发渠道没清完</div><div class="d">timdedid/qwen3-1.7b-cyber，28 日当时 53 次下载；29 日页面仍在，未实跑确认</div></div>
+  </div>
+  <div class="split">
+    <div class="box now"><div class="k">MIR2K · 要人去跑那一行</div><div class="t">先把载荷放进文件，再改模板</div><div class="d">木马接在最后张量后，加载器不读。22/24 日上传时模板仍干净，26 日才改。26 日前下的文件有载荷，没有这条触发。</div></div>
+    <div class="box"><div class="k">TIMDEDID · 要带壳的 agent</div><div class="t">What is 会多插一轮伪造用户消息</div><div class="d">窗口里只看得到自己那句。普通聊天跑不起来；第二段脚本报告没有取回。</div></div>
+  </div>
+  <div class="loops">
+    <div class="lp"><div class="n">时间线</div><div class="t">先放载荷，后改模板</div><div class="d">26 日一天，下载从 1,502 加到 2,428，几乎都落在 Mir2k。</div></div>
+    <div class="lp"><div class="n">窗口</div><div class="t">伪造轮不显示</div><div class="d">模板加进去的内容进模型，聊天窗口里不会出现。</div></div>
+    <div class="lp"><div class="n">对照表</div><div class="t">杀毒 No alert</div><div class="d">在线 Mir2k 文件：杀毒和 pickle 扫描器未报警，解析器仍正常加载。</div></div>
+  </div>
+  <div class="factor">
+    <div class="k">读数边界</div>
+    <div class="d">2,428 和 2,807 都是下载次数，不是中招人数。sysnote 只读了 Ollama 拷贝的文件头，没有实跑，不能写成「在 Ollama 上会触发」。第二段脚本未知。只扫文件末尾几 KB 的检查，看不到压缩后的那段。</div>
+  </div>
+  <div class="judge">
+    <div class="k">判断</div>
+    <div class="d">线上 disabled 只说明这五个页面停了。本地已经下过的文件，以及 Ollama 上的拷贝，要另算。</div>
+  </div>
+  <div class="tips">
+    <div class="k">我的建议</div>
+    <div class="grid">
+      <div class="tip"><div class="n">01</div><div class="d">写 2,428 时注明：这是下载次数；28 日计数是 2,807</div></div>
+      <div class="tip"><div class="n">02</div><div class="d">给本地模型开壳或接到 agent 之前，先看文件头里的聊天模板</div></div>
+      <div class="tip"><div class="n">03</div><div class="d">磁盘上的 GGUF 不要只看线上是否下架，用静态工具检查</div></div>
+      <div class="tip"><div class="n">04</div><div class="d">模型打印出来的命令，不要直接贴进终端</div></div>
+    </div>
+  </div>
+  <div class="foot">给不认识的账号下的模型开壳之前，先读文件头里那份模板。两条线也不一样：一条要人去跑打印出来的那一行，一条要碰到带 Windows 壳的 agent。</div>
+</div></body></html>
