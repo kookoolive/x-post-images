@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/><title>涨的不是整个 Gemini 4</title><style>
+:root{--bg:#d7ead8;--ink:#134e4a;--accent:#c2410c;--card:#f7fbf7;--mute:#3d5c56;--deep:#121816;
+--sans:"Noto Sans CJK SC","Noto Sans SC",sans-serif;--mono:"Noto Sans Mono CJK SC","DejaVu Sans Mono",monospace;}
+*{box-sizing:border-box}html,body{margin:0;width:1500px;height:2000px;overflow:hidden;background:var(--bg)}
+.card{width:1500px;height:2000px;padding:32px 48px 34px;font-family:var(--sans);color:var(--deep);
+display:flex;flex-direction:column;justify-content:space-between;
+background:
+  radial-gradient(circle at 90% 8%,rgba(194,65,12,.20) 0 180px,transparent 520px),
+  radial-gradient(circle at 8% 94%,rgba(19,78,74,.18) 0 190px,transparent 540px),
+  repeating-linear-gradient(180deg,rgba(19,78,74,.06) 0 1px,transparent 1px 16px),
+  var(--bg);}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cap{font-family:var(--mono);font-size:18px;font-weight:900;letter-spacing:.1em;padding:8px 16px;border-radius:999px;background:var(--ink);color:#f7fbf7}
+.cap.p{background:var(--accent);color:#fffaf7}
+.cap.o{background:transparent;border:2px solid rgba(19,78,74,.35);color:var(--ink)}
+.dates{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:16px;font-weight:800;letter-spacing:.04em;padding:5px 12px;border-radius:7px;background:rgba(19,78,74,.08);color:var(--ink)}
+h1{margin:0;font-size:62px;line-height:1.08;font-weight:900;letter-spacing:-.03em;color:var(--ink)}
+h1 em{font-style:normal;color:var(--ink);background:linear-gradient(transparent 62%,rgba(194,65,12,.42) 62%)}
+.hrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.strike{font-size:24px;font-weight:900;color:#5a3d32;text-decoration:line-through;text-decoration-thickness:4px;text-decoration-color:#b45309}
+.arrow{font-size:24px;font-weight:900;color:var(--ink)}
+.signal{font-size:24px;font-weight:900;background:var(--ink);color:#f7fbf7;padding:6px 14px;border-radius:7px}
+.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rt{background:var(--card);border-radius:14px;padding:16px 18px;border-top:8px solid #a8c9b0}
+.rt.hot{border-top-color:var(--accent);border:3px solid var(--accent);border-top-width:8px}
+.rt .v{font-family:var(--mono);font-size:40px;font-weight:900;letter-spacing:-.04em;line-height:1.05;color:var(--ink)}
+.rt .n{margin-top:8px;font-size:24px;font-weight:900}
+.rt .d{margin-top:4px;font-size:17px;font-weight:700;color:var(--mute);line-height:1.35}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{background:var(--card);border-radius:14px;padding:16px 20px}
+.box .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.1em;color:var(--mute)}
+.box.now{border:3px solid var(--ink)}
+.box.now .k{color:var(--accent)}
+.box .t{margin-top:6px;font-size:28px;font-weight:900;line-height:1.3;color:var(--ink)}
+.box .d{margin-top:6px;font-size:20px;font-weight:700;color:var(--mute);line-height:1.4}
+.loops{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.lp{background:var(--card);border-radius:14px;padding:16px 18px}
+.lp .n{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.08em;color:var(--accent)}
+.lp .t{margin-top:4px;font-size:26px;font-weight:900;color:var(--ink)}
+.lp .d{margin-top:6px;font-size:18px;font-weight:700;line-height:1.4;color:var(--mute)}
+.factor{background:var(--card);border-radius:14px;padding:14px 18px;display:flex;gap:14px;align-items:flex-start;border-left:8px solid var(--ink)}
+.factor .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.1em;color:var(--ink);white-space:nowrap;padding-top:3px}
+.factor .d{font-size:20px;font-weight:700;line-height:1.45}
+.judge{background:var(--ink);color:#f7fbf7;border-radius:14px;padding:16px 22px;border-left:10px solid var(--accent)}
+.judge .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.12em;color:#fdba74}
+.judge .d{margin-top:6px;font-size:24px;font-weight:800;line-height:1.4}
+.tips .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.12em;color:var(--ink);margin-bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tip{background:var(--card);border-radius:12px;padding:14px 18px}
+.tip .n{font-family:var(--mono);font-size:16px;font-weight:900;color:var(--accent)}
+.tip .d{margin-top:5px;font-size:20px;font-weight:800;line-height:1.4;color:var(--ink)}
+.foot{background:var(--ink);color:#f7fbf7;border-radius:14px;padding:16px 24px;font-size:24px;font-weight:800;line-height:1.4}
+</style></head><body><div class="card">
+  <div class="top">
+    <span class="cap">GEMINI DEVELOPER API</span>
+    <span class="cap p">PRICING</span>
+    <span class="cap o">PAID · STANDARD · 2026-12-01</span>
+  </div>
+  <div class="dates">
+    <span class="chip">翻倍的是 Carbon 和 Argon</span>
+    <span class="chip">Neon / Hydrogen 未写 12-01 新价</span>
+    <span class="chip">价目页未写调价时区</span>
+  </div>
+  <h1>12 月 1 日标价翻倍，<em>涨的不是整个 Gemini 4</em></h1>
+  <div class="hrow">
+    <span class="strike">Gemini 4 从 12 月 1 日起全部翻倍</span>
+    <span class="arrow">→</span>
+    <span class="signal">翻倍的是 Carbon 和 Argon 的标准价</span>
+  </div>
+  <div class="rates">
+    <div class="rt"><div class="v">$2→$4</div><div class="n">输入 / 百万 token</div><div class="d">Carbon 与 Argon 付费档 Standard，11 月 30 日前 2 美元，12 月 1 日起 4 美元</div></div>
+    <div class="rt"><div class="v">$10→$20</div><div class="n">输出 / 百万 token</div><div class="d">含思考 token。缓存同步从 0.10 改到 0.20，只支持隐式缓存</div></div>
+    <div class="rt hot"><div class="v">Neon 仍 $3/$15</div><div class="n">同一页没有 12-01 新价</div><div class="d">Hydrogen 仍 $1.50 / $7.50，且 Free tier 可用。涨完后这两款标准价会高于 Neon</div></div>
+  </div>
+  <div class="split">
+    <div class="box now"><div class="k">12 月 1 日 · 翻倍</div><div class="t">Carbon 和 Argon，付费档 Standard</div><div class="d">两款都写明 Free tier 不可用。检索时只核到 Standard 表，不要把翻倍写到未列出的 Batch / Flex / Priority。</div></div>
+    <div class="box"><div class="k">同一天 · 改道</div><div class="t">gemini-2.5-pro 转到 3.8 Flash</div><div class="d">Studio 已不能选 2.5 Pro。改道后按 3.8 Flash 计费，这是换模型，不是 2.5 Pro 自己涨价。</div></div>
+  </div>
+  <div class="loops">
+    <div class="lp"><div class="n">口径</div><div class="t">思考 token 算输出</div><div class="d">grounding 时的内部工具系统指令和函数声明也计费。Agent 循环里的中间 token 按标准价目走。</div></div>
+    <div class="lp"><div class="n">别并错日期</div><div class="t">Flash 调价是 1 月 1 日</div><div class="d">3.8 / 3.6 Flash 付费档写的是 2027 年 1 月 1 日，不是明天。3.8 Flash 目前是 $0.75 / $3.75。</div></div>
+    <div class="lp"><div class="n">范围</div><div class="t">这是 Developer API 价目</div><div class="d">页上写企业平台价格可能不同。调价写「12 月 1 日起」，没有写时区。</div></div>
+  </div>
+  <div class="factor">
+    <div class="k">读数边界</div>
+    <div class="d">页上没有把 2 美元 / 10 美元叫做试用价，只写了两个日期区间。检索时未见官方账号就此次调价发原帖。不要用未核到的档位表，去补一套完整的翻倍清单。</div>
+  </div>
+  <div class="judge">
+    <div class="k">判断</div>
+    <div class="d">先看清涨的是哪两款、哪一档。Neon 没有写 12 月 1 日新价；还在调用 gemini-2.5-pro 的请求，同一天会被换到 3.8 Flash。</div>
+  </div>
+  <div class="tips">
+    <div class="k">我的建议</div>
+    <div class="grid">
+      <div class="tip"><div class="n">01</div><div class="d">写翻倍时带上：Carbon 和 Argon，Standard，输入 2→4、输出 10→20，含思考 token</div></div>
+      <div class="tip"><div class="n">02</div><div class="d">不要写成整个 Gemini 4 或 Neon 一起涨；Neon 仍是 3 / 15</div></div>
+      <div class="tip"><div class="n">03</div><div class="d">检查默认模型和硬编码的 gemini-2.5-pro，12 月 1 日起会改道 3.8 Flash</div></div>
+      <div class="tip"><div class="n">04</div><div class="d">价目页没写调价时区；企业平台不要直接套这张表</div></div>
+    </div>
+  </div>
+  <div class="foot">12 月 1 日能核对的是两件事：Carbon / Argon 的标准价翻倍，以及 2.5 Pro 被改到 3.8 Flash。不要并成一次「Gemini 都涨价」。</div>
+</div></body></html>

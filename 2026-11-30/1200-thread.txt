@@ -1,0 +1,32 @@
+1/9
+Google 的 Gemini Developer API 价目页写明：从 2026 年 12 月 1 日起，Gemini 4 Carbon 和 Gemini 4 Argon 的付费档标准价翻倍。每百万 token，输入从 2 美元改到 4 美元，输出从 10 美元改到 20 美元。输出价里包含思考 token。这不是「整个 Gemini 4 都涨价」。
+---
+2/9
+同一页上，另外两款没有写 12 月 1 日调价。Neon 仍是每百万输入 3 美元、输出 15 美元、缓存 0.15 美元。Hydrogen 仍是输入 1.50 美元、输出 7.50 美元，而且 Free tier 可用。Carbon 和 Argon 都写明 Free tier 不可用。把两张表放在一起看，涨完之后 Carbon 和 Argon 的标准标价会比 Neon 更高。
+---
+3/9
+缓存也按同一天翻倍：上下文缓存从 0.10 美元改到 0.20 美元，而且只支持隐式缓存，不支持显式缓存。检索时，价目页只给出了 Standard 这一档的这组数，没有在可核对的表格里列出 Batch、Flex、Priority 是否同步调整。不要把 Standard 的翻倍直接写到其他档上。
+---
+4/9
+计费口径也要看清。Carbon、Argon、Neon 都写：模型处理的每个 token 都会计费，包括思考 token，以及使用 grounding 时的内部工具系统指令和函数声明。Agent 那一节写，Managed agents 和 Antigravity Agent 的模型推理按 Gemini 标准价目计，包含循环里的中间输入和推理 token；预览期内环境算力不另收费。默认模型如果是 Carbon 或 Argon，12 月 1 日之后按新价走。
+---
+5/9
+同一天还有另一件事，不要和翻倍混在一起。价目页写，Gemini 2.5 Pro 已弃用，Google AI Studio 里不能再选；从 12 月 1 日起，打向 gemini-2.5-pro 的 API 请求会自动转到 gemini-3.8-flash，并按 3.8 Flash 的价计费。3.8 Flash 付费档目前是每百万输入 0.75 美元、输出 3.75 美元，到 2027 年 1 月 1 日才另行调整。这是模型被换走，不是 2.5 Pro 自己涨价。
+---
+6/9
+日期不要并错。3.8 Flash 和 3.6 Flash 的付费档调价写的是 2027 年 1 月 1 日，不是 12 月 1 日。12 月 1 日页上能核对的，是 Carbon / Argon 的标准价，以及 2.5 Pro 的自动改道。价目写的是「12 月 1 日起」，没有写时区。同一页别处把 Search Grounding 的每日上限重置写在太平洋时间午夜，但不能据此推断调价时点。这是 Gemini Developer API 的价目，页上也写了企业平台价格可能不同。
+---
+7/9
+检索时未见 Google 官方账号就这次调价发原帖。能核对的是价目页现况，不是一份单独的涨价公告里的生效说明。页上没有把 2 美元 / 10 美元叫做试用价或促销价，只写了两个日期区间。
+---
+8/9
+我的看法：这条最有用的不是「又涨价了」，而是先看清涨的是哪两款、哪一档。Neon 和 Hydrogen 在这页上没有 12 月 1 日的新价；涨完后 Carbon / Argon 的标准标价会高于 Neon。还在调用 gemini-2.5-pro 的请求，同一天会被改到 3.8 Flash，能力和账单都会变，但这不是翻倍那件事。
+---
+9/9
+我的建议：
+1. 引用翻倍时写上：Carbon 和 Argon，付费档 Standard，输入 2→4、输出 10→20，含思考 token
+2. 不要写成整个 Gemini 4 或 Neon 一起涨；Neon 仍是 3 / 15
+3. 检查默认模型和硬编码的 gemini-2.5-pro，12 月 1 日起后者会改道 3.8 Flash
+4. 价目页没写调价时区；企业平台不要直接套这张表
+https://ai.google.dev/gemini-api/docs/pricing
+https://aistudio.google.com/docs/pricing
