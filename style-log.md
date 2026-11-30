@@ -260,3 +260,7 @@
 
 - 2026-11-30 | AI早报视频 motion-body | 配色:ocean 深海蓝+杏黄 | 骨架:clipping 剪报墙 | 转场:color-wipe 色块擦除 | #0b2545 + #ffc857 + #ff6b6b + 纸白 #f4f1ea
   偏差：近 4 个已出片日（11-22 color-wipe、11-27 blinds、11-28 paper-flip、11-29 bar-push）已用尽四档转场，复用其中最早的 11-22 color-wipe。配色避开近 4 日的 graphite / newsprint / mustard / night，选用 ocean（不用 11-21 的 wine，避免复用 wine+clipping 整套）。骨架近 4 日用过 night / magazine / broadsheet / board，clipping 为五档中唯一未用。只写本日 style-log-entry.md，未追加公开仓 style-log.md。pick_motion_theme 的 avoided_dates 仍偏向公开仓旧日，本日用 PALETTE=ocean SKELETON=clipping TRANSITION=color-wipe 强制覆盖。
+
+- 2026-11-30 22:00 | third-is-an-estimate (Situational Awareness Letter 5：三分之一是估算，不是公司报的数)
+  | 骨架：胶囊顶栏（SITUATIONAL AWARENESS / LETTER 5 · Q3 / 2026-11-24）+芯片（基金估算，不是官方拆分 / 区间 5%–27% / 10-16 用工报告可核 6 倍）+巨号标题（雾蓝下划「不是公司报的数」）+删除线「全球三分之一已是官方数字」/雾蓝信号「点估计 13%，分母还要看清」+三数格 $420M / 13%·5%–27% / 6 倍互动（第三格铜边高亮）+双栏（服务用量约三成 高亮 / 招股书转述 250x 与 4 月）+三栏（不是全球 AI 算力 / 9 月约 15% 不要并进来 / 最大私募仓位）+读数边界左边条+雾蓝判断带+我的建议 2×2+墨底通栏结论
+  | 配色：背景深岩褐 #1a1612（细横账线+雾蓝/浅铜光晕），强调雾蓝 #7dd3fc，点缀浅铜 #e8b86d，卡面暖象牙 #f7f3ea，墨字 #14120e；整卡 1500×2000，无内部 zoom

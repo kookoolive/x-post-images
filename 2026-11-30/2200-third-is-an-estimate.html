@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/><title>不是公司报的数</title><style>
+:root{--bg:#1a1612;--ink:#7dd3fc;--accent:#e8b86d;--card:#f7f3ea;--mute:#6f6a62;--deep:#14120e;--paper:#f7f3ea;
+--sans:"Noto Sans CJK SC","Noto Sans SC",sans-serif;--mono:"Noto Sans Mono CJK SC","DejaVu Sans Mono",monospace;}
+*{box-sizing:border-box}html,body{margin:0;width:1500px;height:2000px;overflow:hidden;background:var(--bg)}
+.card{width:1500px;height:2000px;padding:32px 48px 34px;font-family:var(--sans);color:var(--paper);
+display:flex;flex-direction:column;justify-content:space-between;
+background:
+  radial-gradient(circle at 88% 6%,rgba(125,211,252,.22) 0 180px,transparent 520px),
+  radial-gradient(circle at 8% 96%,rgba(232,184,109,.16) 0 190px,transparent 540px),
+  repeating-linear-gradient(180deg,rgba(125,211,252,.05) 0 1px,transparent 1px 16px),
+  var(--bg);}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cap{font-family:var(--mono);font-size:18px;font-weight:900;letter-spacing:.1em;padding:8px 16px;border-radius:999px;background:var(--ink);color:#14120e}
+.cap.p{background:var(--accent);color:#14120e}
+.cap.o{background:transparent;border:2px solid rgba(125,211,252,.4);color:var(--ink)}
+.dates{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:16px;font-weight:800;letter-spacing:.04em;padding:5px 12px;border-radius:7px;background:rgba(125,211,252,.12);color:var(--ink)}
+h1{margin:0;font-size:62px;line-height:1.08;font-weight:900;letter-spacing:-.03em;color:var(--paper)}
+h1 em{font-style:normal;color:var(--paper);background:linear-gradient(transparent 62%,rgba(125,211,252,.55) 62%)}
+.hrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.strike{font-size:24px;font-weight:900;color:#b8b0a4;text-decoration:line-through;text-decoration-thickness:4px;text-decoration-color:#e8b86d}
+.arrow{font-size:24px;font-weight:900;color:var(--ink)}
+.signal{font-size:24px;font-weight:900;background:var(--ink);color:#14120e;padding:6px 14px;border-radius:7px}
+.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rt{background:var(--card);border-radius:14px;padding:16px 18px;border-top:8px solid #d9d0c2;color:var(--deep)}
+.rt.hot{border-top-color:var(--accent);border:3px solid var(--accent);border-top-width:8px}
+.rt .v{font-family:var(--mono);font-size:38px;font-weight:900;letter-spacing:-.04em;line-height:1.05;color:#14120e}
+.rt .n{margin-top:8px;font-size:24px;font-weight:900}
+.rt .d{margin-top:4px;font-size:17px;font-weight:700;color:var(--mute);line-height:1.35}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{background:var(--card);border-radius:14px;padding:16px 20px;color:var(--deep)}
+.box .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.1em;color:var(--mute)}
+.box.now{border:3px solid var(--ink)}
+.box.now .k{color:#0e4a63}
+.box .t{margin-top:6px;font-size:28px;font-weight:900;line-height:1.3;color:var(--deep)}
+.box .d{margin-top:6px;font-size:20px;font-weight:700;color:var(--mute);line-height:1.4}
+.loops{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.lp{background:var(--card);border-radius:14px;padding:16px 18px;color:var(--deep)}
+.lp .n{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.08em;color:#9a6b2a}
+.lp .t{margin-top:4px;font-size:26px;font-weight:900;color:var(--deep)}
+.lp .d{margin-top:6px;font-size:18px;font-weight:700;line-height:1.4;color:var(--mute)}
+.factor{background:var(--card);border-radius:14px;padding:14px 18px;display:flex;gap:14px;align-items:flex-start;border-left:8px solid var(--ink);color:var(--deep)}
+.factor .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.1em;color:#0e4a63;white-space:nowrap;padding-top:3px}
+.factor .d{font-size:20px;font-weight:700;line-height:1.45}
+.judge{background:#0e4a63;color:#f7f3ea;border-radius:14px;padding:16px 22px;border-left:10px solid var(--ink)}
+.judge .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.12em;color:var(--accent)}
+.judge .d{margin-top:6px;font-size:24px;font-weight:800;line-height:1.4}
+.tips .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.12em;color:var(--ink);margin-bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tip{background:var(--card);border-radius:12px;padding:14px 18px;color:var(--deep)}
+.tip .n{font-family:var(--mono);font-size:16px;font-weight:900;color:#9a6b2a}
+.tip .d{margin-top:5px;font-size:20px;font-weight:800;line-height:1.4;color:var(--ink);color:var(--deep)}
+.foot{background:#0e4a63;color:#f7f3ea;border-radius:14px;padding:16px 24px;font-size:24px;font-weight:800;line-height:1.4}
+</style></head><body><div class="card">
+  <div class="top">
+    <span class="cap">SITUATIONAL AWARENESS</span>
+    <span class="cap p">LETTER 5 · Q3</span>
+    <span class="cap o">2026-11-24</span>
+  </div>
+  <div class="dates">
+    <span class="chip">基金估算，不是官方拆分</span>
+    <span class="chip">区间 5%–27%</span>
+    <span class="chip">10-16 用工报告可核 6 倍</span>
+  </div>
+  <h1>「三分之一」是估算，<em>不是公司报的数</em></h1>
+  <div class="hrow">
+    <span class="strike">全球三分之一已是官方数字</span>
+    <span class="arrow">→</span>
+    <span class="signal">点估计 13%，分母还要看清</span>
+  </div>
+  <div class="rates">
+    <div class="rt"><div class="v">$420M</div><div class="n">每月内部 Claude</div><div class="d">三季度点估计。同一张图上，总算力与基础设施 32.9 亿，训练和实验 19.1 亿，外部服务 9.61 亿</div></div>
+    <div class="rt"><div class="v">13% · 5%–27%</div><div class="n">占三季度算力</div><div class="d">13% 是点估计。信里把区间写成三季度算力的 5% 到 27%，不是单一落档数字</div></div>
+    <div class="rt hot"><div class="v">6 倍互动</div><div class="n">8 月，官网可核对</div><div class="d">员工发起的互动会话，子 agent 合并；等待超过 30 分钟不计。3 月超过人力的那条，含自主和互动</div></div>
+  </div>
+  <div class="split">
+    <div class="box now"><div class="k">服务用量 · 约三成</div><div class="t">4.2 亿对上外部 9.61 亿</div><div class="d">两块服务之和里约占 30%，对外部一块约占 44%。信的配文写成「几乎一半」，再写成全球 Claude 用量三分之一以上。</div></div>
+    <div class="box"><div class="k">招股书转述 · 未打开原文</div><div class="t">按价目计，1–9 月 250 倍以上</div><div class="d">信称 S-1/A 写：按价目计的内部用量，4 月超过不含股权的人力成本。这是转述，不是本次核对过的原文页。</div></div>
+  </div>
+  <div class="loops">
+    <div class="lp"><div class="n">分母</div><div class="t">不是全球 AI 算力</div><div class="d">13% 含训练。「三分之一」是基金对 Claude 服务用量的框法，不要写成世界 AI 算力的三分之一。</div></div>
+    <div class="lp"><div class="n">另一条</div><div class="t">9 月约 15% 不要并进来</div><div class="d">信里写公开数据「意味着」9 月总算力约 15% 用于内部服务。那是另一条切片，不是 13% 的复述。</div></div>
+    <div class="lp"><div class="n">来源</div><div class="t">最大私募仓位</div><div class="d">信标明保密。来源写了 S-1、S-1/A 和 10 月用工报告，再加上基金自己的估算。Anthropic 是其最大私募仓位。</div></div>
+  </div>
+  <div class="factor"><div class="k">读数边界</div><div class="d">点估计依赖价目路径、互动和自主用量的成本假设；8 月之后还按 OpenAI 的研究者支出增速外推。信里的「研究者 19 倍 / 2 月约 0.2」，这次没有在 10 月 16 日那篇正文里核到。</div></div>
+  <div class="judge"><div class="k">我的看法</div><div class="d">先写成「基金估算 + 区间」，再单独引用能点开的披露：价目计用量在涨，8 月互动工时是 6 比 1。把「三分之一」当成已经落档的官方拆分，会把 5% 到 27% 读丢。</div></div>
+  <div class="tips">
+    <div class="k">我的建议</div>
+    <div class="grid">
+      <div class="tip"><div class="n">1</div><div class="d">引「三分之一」时写上：SALP 估算，分母是 Claude 服务用量，不是全球 AI 算力</div></div>
+      <div class="tip"><div class="n">2</div><div class="d">同时写点估计 13%、每月 4.2 亿美元，以及区间 5% 到 27%</div></div>
+      <div class="tip"><div class="n">3</div><div class="d">招股书转述单独写：4 月超过不含股权人力、1–9 月 250 倍以上；注明未打开原文</div></div>
+      <div class="tip"><div class="n">4</div><div class="d">写 6 倍时标明互动、员工发起；3 月超过人力的那条，含自主和互动</div></div>
+    </div>
+  </div>
+  <div class="foot">实验室内部用量在涨，这是公开材料里能看到的。「三分之一」仍然是一张带区间的估算图，不是 Anthropic 报出的官方拆分。</div>
+</div></body></html>
