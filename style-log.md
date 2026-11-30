@@ -257,3 +257,6 @@
 - 2026-11-30 12:00 | two-models-double (Gemini Developer API 价目：12 月 1 日翻倍的是 Carbon 和 Argon，不是整个 Gemini 4)
   | 骨架：胶囊顶栏（GEMINI DEVELOPER API / PRICING / PAID·STANDARD·2026-12-01）+芯片（翻倍的是 Carbon 和 Argon / Neon·Hydrogen 未写 12-01 新价 / 价目页未写调价时区）+巨号标题（铜锈下划「涨的不是整个 Gemini 4」）+删除线「Gemini 4 从 12 月 1 日起全部翻倍」/墨青信号「翻倍的是 Carbon 和 Argon 的标准价」+三数格 $2→$4 / $10→$20 / Neon 仍 $3/$15（第三格铜边高亮）+双栏（12-01 翻倍 高亮 / 2.5 Pro 改道 3.8 Flash）+三栏（思考 token 算输出 / Flash 调价是 1 月 1 日 / 这是 Developer API 价目）+读数边界左边条+墨青左边条判断带+我的建议 2×2+墨青底通栏结论
   | 配色：背景浅苔绿纸 #d7ead8（细横账线+铜锈/墨青光晕），强调深墨青 #134e4a，点缀铜锈橙 #c2410c，卡面 #f7fbf7，墨字 #121816；整卡 1500×2000，无内部 zoom
+
+- 2026-11-30 | AI早报视频 motion-body | 配色:ocean 深海蓝+杏黄 | 骨架:clipping 剪报墙 | 转场:color-wipe 色块擦除 | #0b2545 + #ffc857 + #ff6b6b + 纸白 #f4f1ea
+  偏差：近 4 个已出片日（11-22 color-wipe、11-27 blinds、11-28 paper-flip、11-29 bar-push）已用尽四档转场，复用其中最早的 11-22 color-wipe。配色避开近 4 日的 graphite / newsprint / mustard / night，选用 ocean（不用 11-21 的 wine，避免复用 wine+clipping 整套）。骨架近 4 日用过 night / magazine / broadsheet / board，clipping 为五档中唯一未用。只写本日 style-log-entry.md，未追加公开仓 style-log.md。pick_motion_theme 的 avoided_dates 仍偏向公开仓旧日，本日用 PALETTE=ocean SKELETON=clipping TRANSITION=color-wipe 强制覆盖。
