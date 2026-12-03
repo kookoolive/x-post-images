@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/><title>留在 AWS 不是零保留</title><style>
+:root{--bg:#0c1c18;--ink:#5eead4;--accent:#ff6b57;--card:#f6f3ec;--mute:#5c6561;--deep:#12211c;--paper:#f6f3ec;
+--sans:"Noto Sans CJK SC","Noto Sans SC",sans-serif;--mono:"Noto Sans Mono CJK SC","DejaVu Sans Mono",monospace;}
+*{box-sizing:border-box}html,body{margin:0;width:1500px;height:2000px;overflow:hidden;background:var(--bg)}
+.card{width:1500px;height:2000px;padding:32px 48px 34px;font-family:var(--sans);color:var(--paper);
+display:flex;flex-direction:column;justify-content:space-between;
+background:
+  radial-gradient(circle at 88% 6%,rgba(255,107,87,.20) 0 180px,transparent 520px),
+  radial-gradient(circle at 8% 96%,rgba(94,234,212,.16) 0 190px,transparent 540px),
+  radial-gradient(circle,rgba(94,234,212,.055) 1px,transparent 1.5px),
+  var(--bg);background-size:auto,auto,18px 18px,auto;}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cap{font-family:var(--mono);font-size:18px;font-weight:900;letter-spacing:.1em;padding:8px 16px;border-radius:999px;background:var(--ink);color:#0c1c18}
+.cap.p{background:var(--accent);color:#1a0a08}
+.cap.o{background:transparent;border:2px solid rgba(94,234,212,.4);color:var(--ink)}
+.dates{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:16px;font-weight:800;letter-spacing:.04em;padding:5px 12px;border-radius:7px;background:rgba(94,234,212,.12);color:var(--ink)}
+h1{margin:0;font-size:62px;line-height:1.08;font-weight:900;letter-spacing:-.03em;color:var(--paper)}
+h1 em{font-style:normal;color:var(--paper);background:linear-gradient(transparent 62%,rgba(255,107,87,.55) 62%)}
+.hrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.strike{font-size:24px;font-weight:900;color:#b8c4bf;text-decoration:line-through;text-decoration-thickness:4px;text-decoration-color:#ff6b57}
+.arrow{font-size:24px;font-weight:900;color:var(--ink)}
+.signal{font-size:24px;font-weight:900;background:var(--ink);color:#0c1c18;padding:6px 14px;border-radius:7px}
+.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rt{background:var(--card);border-radius:14px;padding:16px 18px;border-top:8px solid #d9d0c2;color:var(--deep)}
+.rt.hot{border-top-color:var(--accent);border:3px solid var(--accent);border-top-width:8px}
+.rt .v{font-family:var(--mono);font-size:36px;font-weight:900;letter-spacing:-.04em;line-height:1.05;color:#12211c}
+.rt .n{margin-top:8px;font-size:24px;font-weight:900}
+.rt .d{margin-top:4px;font-size:17px;font-weight:700;color:var(--mute);line-height:1.35}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{background:var(--card);border-radius:14px;padding:16px 20px;color:var(--deep)}
+.box .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.1em;color:var(--mute)}
+.box.now{border:3px solid var(--ink)}
+.box.now .k{color:#0f766e}
+.box .t{margin-top:6px;font-size:28px;font-weight:900;line-height:1.3;color:#12211c}
+.box .d{margin-top:6px;font-size:20px;font-weight:700;color:var(--mute);line-height:1.4}
+.loops{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.lp{background:var(--card);border-radius:14px;padding:16px 18px;color:var(--deep)}
+.lp .n{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.08em;color:#c2410c}
+.lp .t{margin-top:4px;font-size:26px;font-weight:900;color:#12211c}
+.lp .d{margin-top:6px;font-size:18px;font-weight:700;line-height:1.4;color:var(--mute)}
+.factor{background:var(--card);border-radius:14px;padding:14px 18px;display:flex;gap:14px;align-items:flex-start;border-left:8px solid var(--ink);color:var(--deep)}
+.factor .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.1em;color:#0f766e;white-space:nowrap;padding-top:3px}
+.factor .d{font-size:20px;font-weight:700;line-height:1.45}
+.judge{background:#12211c;color:#f6f3ec;border-radius:14px;padding:16px 22px;border-left:10px solid var(--accent)}
+.judge .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.12em;color:var(--ink)}
+.judge .d{margin-top:6px;font-size:24px;font-weight:800;line-height:1.4}
+.tips .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.12em;color:var(--ink);margin-bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tip{background:var(--card);border-radius:12px;padding:14px 18px}
+.tip .n{font-family:var(--mono);font-size:16px;font-weight:900;color:#c2410c}
+.tip .d{margin-top:5px;font-size:20px;font-weight:800;line-height:1.4;color:#12211c}
+.foot{background:#12211c;color:#f6f3ec;border-radius:14px;padding:16px 24px;font-size:24px;font-weight:800;line-height:1.4}
+</style></head><body><div class="card">
+  <div class="top">
+    <span class="cap">CLAUDE MANAGED AGENTS</span>
+    <span class="cap p">AMAZON BEDROCK · PREVIEW</span>
+    <span class="cap o">What's New · 2026-12-01</span>
+  </div>
+  <div class="dates">
+    <span class="chip">14 个区域预览</span>
+    <span class="chip">工具和代码在你的账户</span>
+    <span class="chip">Amazon 新闻稿 · 12-02</span>
+  </div>
+  <h1>数据留在 AWS，<em>不是零保留</em></h1>
+  <div class="hrow">
+    <span class="strike">输入输出留在 AWS，就等于零数据保留</span>
+    <span class="arrow">→</span>
+    <span class="signal">会话记录会一直留到你删掉</span>
+  </div>
+  <div class="rates">
+    <div class="rt"><div class="v">预览 · 14 区</div><div class="n">Bedrock 托管服务</div><div class="d">Anthropic 给 Claude 调过的 harness，由 AWS 来运营。12 月 1 日 What's New</div></div>
+    <div class="rt"><div class="v">不另收费</div><div class="n">只要模型和 AWS 资源</div><div class="d">What's New 写明：不另收这项服务的费用。第三方内容，条款跟 Bedrock 上的 Anthropic 模型一样</div></div>
+    <div class="rt hot"><div class="v">ZDR / HIPAA</div><div class="n">托管版目前都不符合</div><div class="d">Anthropic 写明：零保留的例外是自托管。HIPAA BAA 对所有子功能都不符合</div></div>
+  </div>
+  <div class="split">
+    <div class="box now"><div class="k">不会分享给 Anthropic</div><div class="t">为跑会话留下的提示词和回复，不给模型方</div><div class="d">会话数据存在 AWS 管理的 Bedrock 服务账户里，静态加密，可用 AWS 自有密钥或你的 KMS 密钥。</div></div>
+    <div class="box"><div class="k">但记录还是会留下</div><div class="t">不管用哪种模型调用保留模式</div><div class="d">会话记录可能包含这些提示词和回复，作为会话数据保留到你删除。归档不会清掉。删会话也不会删工具写出的文件。</div></div>
+  </div>
+  <div class="loops">
+    <div class="lp"><div class="n">项目内</div><div class="t">没有按用户隔离</div><div class="d">同一项目里，有权调 API 的人能看见、改和删除每一个 agent、会话和记忆库，包括别人建的。</div></div>
+    <div class="lp"><div class="n">预览期</div><div class="t">没有客户审计权</div><div class="d">文档写明，客户审计权要等到正式商用。JWT 代行只在私下预览，会话以会话角色身份跑。</div></div>
+    <div class="lp"><div class="n">别并错产品</div><div class="t">不是 AI Factories</div><div class="d">Factories 是把 Claude 模型放到客户数据中心做推理。Managed Agents 是 Bedrock 上的托管 agent 服务。</div></div>
+  </div>
+  <div class="factor">
+    <div class="k">读数边界</div>
+    <div class="d">模型调用由你账户里的会话角色发出，遵循你在 Bedrock 上用 Claude 的保留和审查要求。Claude Fable 只能在 aws_review 模式下跑。模型名要写成推理配置文件 ID，例如 us.anthropic.claude-sonnet-5-5。</div>
+  </div>
+  <div class="judge">
+    <div class="k">判断</div>
+    <div class="d">「不分享给 Anthropic」和「零保留」要分开写。模型调用可以跟账户的保留模式走，会话记录却会留下。默认要求若是 ZDR 或 HIPAA BAA，这个预览托管版对不上。</div>
+  </div>
+  <div class="tips">
+    <div class="k">我的建议</div>
+    <div class="grid">
+      <div class="tip"><div class="n">01</div><div class="d">把「数据留在 AWS、不分享给 Anthropic」和 Zero Data Retention 分成两句来写</div></div>
+      <div class="tip"><div class="n">02</div><div class="d">有 ZDR 要求时，按文档去看自托管这条例外，不要默认托管预览能开零保留</div></div>
+      <div class="tip"><div class="n">03</div><div class="d">不要把不该互相看见会话的人和应用放进同一个项目</div></div>
+      <div class="tip"><div class="n">04</div><div class="d">删会话之后，还要单独处理工具写出去的文件</div></div>
+    </div>
+  </div>
+  <div class="foot">会话记录、事件和记忆库会一直留到你删掉。归档不算删除。这是预览，不是正式商用。</div>
+</div></body></html>

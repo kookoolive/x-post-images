@@ -1,0 +1,42 @@
+1/9
+AWS 的 What's New 写在 12 月 1 日：Claude Managed Agents for Amazon Bedrock 进入预览，覆盖 14 个区域。这是 Anthropic 给 Claude 调过的 agent harness，由 AWS 作为托管服务来跑。宣传里常被一起说的是「agent 的输入输出留在 AWS」。不要把它读成零数据保留。
+
+---
+2/9
+文档里的分工是这样的：你定义一个 agent，Claude 规划、写代码、跑代码、调工具，做长任务。记忆库会把一次会话学到的内容带到下一次。Amazon Bedrock 负责跑这个 agent，并保存记忆和会话历史；工具和它执行的代码仍在你自己的 AWS 账户里。访问用你已有的 IAM。What's New 还写明：这项服务不另收费，你只付 Claude 模型费用和 agent 用到的 AWS 资源。
+
+---
+3/9
+安全页写得更具体。会话要用的 agent 数据和会话数据，保存在 AWS 管理的 Amazon Bedrock 服务账户里，静态加密，可用 AWS 自有密钥，也可以用你自己的 KMS 密钥。模型调用是由会话角色、在你自己的账户里发出的，遵循你在 Bedrock 上用 Claude 的同一套保留和审查要求。安全页另有一句：Claude Managed Agents 为了跑会话而留下的提示词和回复，不会分享给 Anthropic。
+
+---
+4/9
+但同一节还写了更关键的一句：会话记录里可能包含这些模型调用的提示词和回复，而且无论模型调用本身适用哪种保留模式，这些内容都会作为会话数据留下来。会话记录、事件和记忆库会一直保留到你删除它们。归档会话不会清掉数据，只有删除才会。工具写出的文件还留在运行环境、本机、S3 或它改过的系统里，删会话不会把这些文件一并删掉。
+
+---
+5/9
+Anthropic 自己的 Managed Agents 概览写明：这套服务天生是有状态的，会话要能暂停后续上，历史、沙箱状态和产出会存在服务端。正因如此，Managed Agents 目前不符合 Zero Data Retention，也不在 HIPAA 的 BAA 覆盖范围内。文档给出的例外是自托管的 Claude Managed Agents，由你自己存这些数据，而且只对零保留列出了这条例外。HIPAA 那一项写的是：适用于所有 Managed Agents 子功能，都不符合。
+
+---
+6/9
+预览还有几条使用边界。AWS 文档写明，这个预览在项目内部没有按用户隔离：同一项目里，只要有权调 API，就能看到、使用、修改和删除里面每一个 agent、会话和记忆库，包括别人建的。挂在运行时上的存储，比如 Amazon S3 Files，对这个运行时及其角色下的每个会话、每个用户都可见。预览期间没有客户审计权，要等到正式商用。以最终用户身份、用身份提供商的 JWT 代行，目前只在私下预览。会话默认是以会话角色的身份在跑，不是以某个最终用户的身份。
+
+---
+7/9
+读的时候不要和同一轮发布的 AWS AI Factories 并成一个产品。Factories 是把 Claude 模型放到客户自己的数据中心里，走 Bedrock API，12 月 2 日 Amazon 新闻稿写的是第一次可以在本地做推理。Managed Agents 是 Bedrock 上的托管 agent 服务，预览。还要注意：模型名要写成推理配置文件 ID，比如 us.anthropic.claude-sonnet-5-5，直接写 claude-sonnet-5-5 会被拒绝。Claude Fable 只能在 aws_review 保留模式下跑。请求必须用 IAM 角色签名，IAM 用户或根用户会返回 403。Anthropic API 上的不少能力，这个预览里没有，包括 Environments API、保险库、会话预算、Files API、内置网页搜索和抓取、按 URL 接 MCP、Skills API、定时部署和 webhook。
+
+---
+8/9
+我的看法：这条最有用的，不是「企业可以把 agent 放到 AWS 里跑」这样一句话，而是「不分享给 Anthropic」和「零保留」要分开写。模型调用可以跟你账户在 Bedrock 上的保留模式走，会话记录却会留下。如果你的默认要求是 ZDR 或 HIPAA BAA，Bedrock 上这个预览托管版对不上。
+
+---
+9/9
+我的建议：
+1. 把「数据留在 AWS、不分享给 Anthropic」和 Zero Data Retention 分成两句来写
+2. 有 ZDR 要求时，按文档去看自托管 Managed Agents 这条例外，不要默认托管预览能开零保留
+3. 不要把不该互相看见会话的人和应用放进同一个项目
+4. 删会话之后，还要单独处理工具写出去的文件
+https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/
+https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-security.html
+https://platform.claude.com/docs/en/managed-agents/overview
+https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents
