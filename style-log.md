@@ -276,3 +276,7 @@
 - 2026-12-04 12:00 | state-holds-plaintext (Anthropic Terraform provider 公开测试：写成代码，提示词仍会进 state)
   | 骨架：胶囊顶栏（ANTHROPIC / TERRAFORM PROVIDER · PUBLIC BETA / Registry · 2026-12-03）+芯片（当前版本 0.1.0 / 安装源只认 anthropics/anthropic / 本次未实跑 provider）+巨号标题（柿橙下划「提示词仍会进 state」）+删除线「写成代码，就只剩基础设施变更」/靛青信号「state 和 plan 会明文留下系统提示」+三数格 公开测试·0.1.0 / 平台文档 1.11+ · Registry 1.0+ / destroy 归档智能体（第三格柿边高亮）+双栏（官方源 anthropics/anthropic 高亮 / _wo 不进 state，普通变量仍进保存的 plan）+三栏（source 引用的 skill 只存哈希 / Bedrock 是另一套 platform，只有 3 种资源 / 删除保护默认开，需先单独 apply）+读数边界左边条+靛青判断带+我的建议 2×2+靛青底通栏结论
   | 配色：背景浅雾青纸 #dce9e6（细网格+靛青/柿橙光晕），强调深靛青 #14344d，点缀亮柿橙 #ea580c，卡面 #f5fbf9，墨字 #12181c；整卡 1500×2000，无内部 zoom
+
+- 2026-12-04 22:00 | 35b-isnt-all-params (Qwen4-35B-A3B：名字写的 35B，不是这套权重的全部参数)
+  | 骨架：胶囊顶栏（QWEN4-35B-A3B / APACHE 2.0 · 开源权重 / @Alibaba_Qwen · 2026-12-04）+芯片（模型卡另有 20B n-gram + 2B MTP / AA 跑分是 xhigh 档 / 本次未实跑）+巨号标题（麦金下划「不是全部参数」）+删除线「35B 就是这套权重的全部」/麦金信号「模型卡同一行还写了 20B n-gram 和 2B MTP」+三数格 35B · 3B / +20B +2B=57B（中间格金边高亮）/ xhigh 25 +双栏（150B 以下第一是 25 分 高亮 / 官宣「追平」不是 25=28）+三栏（Terminal-Bench +16 / 每题 $0.55 · 国际价 / 默认思考档是 high）+读数边界左边条+深底判断带+我的建议 2×2+深底通栏结论
+  | 配色：背景深岩青 #11161e（细斜纹+麦金/粉雾光晕），强调麦金 #e8b44a，点缀粉雾 #f9a8d4，卡面暖象牙 #f7f3eb，墨字 #14141a；整卡 1500×2000，无内部 zoom

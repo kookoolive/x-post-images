@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/><title>35B 不是全部参数</title><style>
+:root{--bg:#11161e;--ink:#e8b44a;--accent:#f9a8d4;--card:#f7f3eb;--mute:#5c564e;--deep:#14141a;--paper:#f7f3eb;
+--sans:"Noto Sans CJK SC","Noto Sans SC",sans-serif;--mono:"Noto Sans Mono CJK SC","DejaVu Sans Mono",monospace;}
+*{box-sizing:border-box}html,body{margin:0;width:1500px;height:2000px;overflow:hidden;background:var(--bg)}
+.card{width:1500px;height:2000px;padding:32px 48px 34px;font-family:var(--sans);color:var(--paper);
+display:flex;flex-direction:column;justify-content:space-between;
+background:
+  radial-gradient(circle at 92% 6%,rgba(232,180,74,.22) 0 180px,transparent 520px),
+  radial-gradient(circle at 8% 96%,rgba(249,168,212,.16) 0 190px,transparent 540px),
+  repeating-linear-gradient(-45deg,rgba(232,180,74,.045) 0 1px,transparent 1px 18px),
+  var(--bg);}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cap{font-family:var(--mono);font-size:18px;font-weight:900;letter-spacing:.1em;padding:8px 16px;border-radius:999px;background:var(--ink);color:#14141a}
+.cap.p{background:var(--accent);color:#2a1020}
+.cap.o{background:transparent;border:2px solid rgba(232,180,74,.45);color:var(--ink)}
+.dates{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:16px;font-weight:800;letter-spacing:.04em;padding:5px 12px;border-radius:7px;background:rgba(232,180,74,.12);color:var(--ink)}
+h1{margin:0;font-size:62px;line-height:1.08;font-weight:900;letter-spacing:-.03em;color:var(--paper)}
+h1 em{font-style:normal;color:var(--paper);background:linear-gradient(transparent 62%,rgba(232,180,74,.55) 62%)}
+.hrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.strike{font-size:24px;font-weight:900;color:#9aa3b0;text-decoration:line-through;text-decoration-thickness:4px;text-decoration-color:#e8b44a}
+.arrow{font-size:24px;font-weight:900;color:var(--ink)}
+.signal{font-size:24px;font-weight:900;background:var(--ink);color:#14141a;padding:6px 14px;border-radius:7px}
+.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rt{background:var(--card);border-radius:14px;padding:16px 18px;border-top:8px solid #d9d0c2;color:var(--deep)}
+.rt.hot{border-top-color:var(--ink);border:3px solid var(--ink);border-top-width:8px}
+.rt .v{font-family:var(--mono);font-size:34px;font-weight:900;letter-spacing:-.04em;line-height:1.05;color:#14141a}
+.rt .n{margin-top:8px;font-size:24px;font-weight:900}
+.rt .d{margin-top:4px;font-size:17px;font-weight:700;color:var(--mute);line-height:1.35}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{background:var(--card);border-radius:14px;padding:16px 20px;color:var(--deep)}
+.box .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.1em;color:var(--mute)}
+.box.now{border:3px solid var(--ink)}
+.box.now .k{color:#9a6b12}
+.box .t{margin-top:6px;font-size:28px;font-weight:900;line-height:1.3;color:#14141a}
+.box .d{margin-top:6px;font-size:20px;font-weight:700;color:var(--mute);line-height:1.4}
+.loops{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.lp{background:var(--card);border-radius:14px;padding:16px 18px;color:var(--deep)}
+.lp .n{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.08em;color:#9a6b12}
+.lp .t{margin-top:4px;font-size:26px;font-weight:900;color:#14141a}
+.lp .d{margin-top:6px;font-size:18px;font-weight:700;line-height:1.4;color:var(--mute)}
+.factor{background:var(--card);border-radius:14px;padding:14px 18px;display:flex;gap:14px;align-items:flex-start;border-left:8px solid var(--ink);color:var(--deep)}
+.factor .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.1em;color:#9a6b12;white-space:nowrap;padding-top:3px}
+.factor .d{font-size:20px;font-weight:700;line-height:1.45}
+.judge{background:#0c1016;color:var(--paper);border-radius:14px;padding:16px 22px;border-left:10px solid var(--ink)}
+.judge .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.12em;color:var(--ink)}
+.judge .d{margin-top:6px;font-size:24px;font-weight:800;line-height:1.4}
+.tips .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.12em;color:var(--ink);margin-bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tip{background:var(--card);border-radius:12px;padding:14px 18px}
+.tip .n{font-family:var(--mono);font-size:16px;font-weight:900;color:#9a6b12}
+.tip .d{margin-top:5px;font-size:20px;font-weight:800;line-height:1.4;color:#14141a}
+.foot{background:#0c1016;color:var(--paper);border-radius:14px;padding:16px 24px;font-size:24px;font-weight:800;line-height:1.4}
+</style></head><body><div class="card">
+  <div class="top">
+    <span class="cap">QWEN4-35B-A3B</span>
+    <span class="cap p">APACHE 2.0 · 开源权重</span>
+    <span class="cap o">@Alibaba_Qwen · 2026-12-04</span>
+  </div>
+  <div class="dates">
+    <span class="chip">模型卡另有 20B n-gram + 2B MTP</span>
+    <span class="chip">AA 跑分是 xhigh 档</span>
+    <span class="chip">本次未实跑</span>
+  </div>
+  <h1>名字写 35B，<em>不是全部参数</em></h1>
+  <div class="hrow">
+    <span class="strike">35B 就是这套权重的全部</span>
+    <span class="arrow">→</span>
+    <span class="signal">模型卡同一行还写了 20B n-gram 和 2B MTP</span>
+  </div>
+  <div class="rates">
+    <div class="rt"><div class="v">35B · 3B</div><div class="n">公告帖里的口径</div><div class="d">官方帖写原生多模态 MoE，35B 总参数、3B 激活，100 万 token 上下文，量化后可单卡跑</div></div>
+    <div class="rt hot"><div class="v">+20B +2B</div><div class="n">加起来是 57B</div><div class="d">官方模型卡同一行补了 20B n-gram embedding 和 2B MTP。AA 的 Pareto 分母也用 57B</div></div>
+    <div class="rt"><div class="v">xhigh 25</div><div class="n">AA 智力指数</div><div class="d">150B 以下最高，相近体量是 20 分。更高一档是 Flash-Next 176B，28 分</div></div>
+  </div>
+  <div class="split">
+    <div class="box now"><div class="k">150B 以下第一</div><div class="t">是 25 分，不是整张榜第一</div><div class="d">Inkling 2 Mini、Nanbeige4.3-33B、Qwen3.8 27B（xhigh）都是 20。Ling-3.2-air 是 23。Flash-Next 是 28。</div></div>
+    <div class="box"><div class="k">官宣「追平」</div><div class="t">不是 AA 的 25 等于 28</div><div class="d">官方帖写约三分之一体量追平 Flash-Next，指他们自己的评测。57B 对 176B 大约是 32%；只算 35B 更接近五分之一。</div></div>
+  </div>
+  <div class="loops">
+    <div class="lp"><div class="n">相对 27B 的涨幅</div><div class="t">Terminal-Bench +16</div><div class="d">CritPt v2 是 +10。唯一明显回落是 HLE-Diamond，-4。相近体量里 AA-Briefcase 1,486 Elo。</div></div>
+    <div class="lp"><div class="n">每题成本</div><div class="t">$0.55 · 国际价</div><div class="d">约是 Qwen3.8 27B $3.53 的六分之一。国际档 $0.06/$0.36，缓存命中 $0.003。北京/Global 是 $0.057/$0.339。</div></div>
+    <div class="lp"><div class="n">默认思考档</div><div class="t">是 high，不是 xhigh</div><div class="d">模型卡默认 reasoning_effort="high"。AA 这 25 分是在 xhigh 档跑的。</div></div>
+  </div>
+  <div class="factor">
+    <div class="k">读数边界</div>
+    <div class="d">HF 博文写成约 3.8B 激活、合计约 56B，不要和模型卡的 3B / 57B 并成一行。官方新闻稿里超过的是千亿参数的 Qwen3.8-Flash，不要和 176B 的 Flash-Next 并成一个模型。本次没有实跑。</div>
+  </div>
+  <div class="judge">
+    <div class="k">判断</div>
+    <div class="d">名字、模型卡和榜分数要用三套口径。公告写 35B / 3B，模型卡补了 20B n-gram 和 2B MTP；150B 以下第一，是 xhigh 档 25 分，前面还有 28 分的 Flash-Next。</div>
+  </div>
+  <div class="tips">
+    <div class="k">我的建议</div>
+    <div class="grid">
+      <div class="tip"><div class="n">01</div><div class="d">写参数时分开写：35B / 3B 激活，以及模型卡里的 20B n-gram 和 2B MTP</div></div>
+      <div class="tip"><div class="n">02</div><div class="d">引用 AA 的 25 分时，注明是 xhigh，默认档是 high</div></div>
+      <div class="tip"><div class="n">03</div><div class="d">对比 Flash-Next 时，把官方评测和 AA 智力指数分开写，25 和 28 不要合成「已经追平」</div></div>
+      <div class="tip"><div class="n">04</div><div class="d">算 API 成本时，写明用的是国际档 0.06/0.36 还是北京/Global 档 0.057/0.339</div></div>
+    </div>
+  </div>
+  <div class="foot">35B 是公告口径。模型卡同一行还写了 20B n-gram 和 2B MTP。AA 的 25 分是 xhigh，不是默认的 high。</div>
+</div></body></html>

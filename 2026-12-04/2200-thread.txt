@@ -1,0 +1,43 @@
+1/9
+@Alibaba_Qwen 在 12 月 4 日 02:06 UTC 发：Qwen4-35B-A3B 以 Apache 2.0 开源权重。官方帖写的是原生多模态 MoE，35B 总参数、3B 激活，原生 100 万 token 上下文，量化后可在单卡上跑。同一条还写，它超过稠密的 Qwen3.8-27B，并以大约三分之一的体量追平 Qwen3.8-Flash-Next。这不是「名字里的 35B，就是这套权重的全部参数」。
+
+---
+2/9
+Hugging Face 上的官方模型卡，参数这一行写得更完整：35B，激活 3B，另外还有 20B 的 n-gram embedding 和 2B 的 MTP。按这行加起来是 57B。模型卡还写了 256 个专家、每次激活 8 个路由专家加 1 个共享专家，原生上下文 1,048,576。公告帖里那句「约三分之一体量」，如果拿 57B 去对 Flash-Next 的 176B，大约是 32%；只拿名字上的 35B，更接近五分之一。
+
+---
+3/9
+@ArtificialAnlys 同一天把 Qwen4 35B A3B 写成 Qwen4 家族第一个小尺寸开源权重，同样记了 35B / 3B，外加 20B n-gram 和 2B MTP，合计 57B。他们的 Intelligence Index 在 xhigh 思考档给出 25 分，称它是 150B 参数以下分数最高的模型，比相近体量的 Inkling 2 Mini（26B A5.4B）、Nanbeige4.3-33B 和 Qwen3.8 27B（xhigh）高出 5 分，这三家都是 20 分。比它更高的下一档是 Qwen3.8-Flash-Next，176B A6B，28 分。Ling-3.2-air（124B A5.5B）是 23 分。
+
+---
+4/9
+AA 还写，它是 5B 激活参数以下分数最高的：3B 激活，高于 Inkling 2 Mini（5.4B 激活，20 分）、K2 Horizon MoVA 36B A4B（4B 激活，14 分）和 Gemma 4 26B A4B（3.8B 激活，4 分）。Pareto 那条用的分母也是合计 57B 和激活 3B。官网页上「追平 Flash-Next」，指的是他们自己的评测口径；在 AA 这张智力指数上，25 分并没有追上 28 分。
+
+---
+5/9
+相对 Qwen3.8 27B，AA 写最大的涨幅在 Terminal-Bench 4.1（+16）和 CritPt v2（+10），唯一明显回落是 HLE-Diamond（-4）。相近体量里，它在 AA-Briefcase 上是 1,486 Elo、排在前面。每道智力指数题的成本是 0.55 美元，大约是 Qwen3.8 27B 的 3.53 美元的六分之一，跟 Inkling 2 Mini 的 0.59 美元、Flash-Next 的 0.57 美元接近。AA 写明，尽管输出 token 用得更多，账单仍低，是因为官方价：每百万 token 输入 0.06 美元、输出 0.36 美元，缓存命中 0.003 美元。
+
+---
+6/9
+这笔价要对着官方价目页来写。Alibaba Cloud Model Studio 文档（更新于 2026-12-04）写的是：新加坡/国际部署，输入 0.06、输出 0.36、缓存命中 0.003，单位都是每百万 token；中国（北京）以及文档里标成 Global 的几个区域，是输入 0.057、输出 0.339，缓存命中同样 0.003。Batch 是半价。思考和非思考模式都走这档，单次请求输入上限 1M。官方模型卡另有一句：默认思考档是 high，不是 AA 跑分用的 xhigh。支持的档是 xhigh、high、low、off。
+
+---
+7/9
+读数边界也要分开写。Hugging Face 的介绍博文把激活参数写成约 3.8B，PLE 约 20.5B，合计约 56B，和官方模型卡的 3B / 20B / 2B MTP、合计 57B 不是同一套取整。阿里云新闻稿还写，12 项核心基准里有 10 项超过 Qwen3.8-27B，并在 DeepSWE、NL2Repo、HealthBench Professional、VideoIndex 等项上超过千亿参数的 Qwen3.8-Flash，同时领先 Inkling2 Mini——这是官方自己的评测，不要和 AA 的 25 分并成一张表，也不要把这里的 Qwen3.8-Flash 和 176B 的 Flash-Next 并成一个模型。上下文从 Qwen3.8 27B 的 256K 提到 1M。多模态是文本、图像、视频进，文本出。本次按文档和评测页核对，没有实跑这个模型。
+
+---
+8/9
+我的看法：这条该先看清的，不是「又一个能跑在单卡上的小模型」，而是名字、模型卡和榜分数要用三套口径。公告写 35B / 3B，模型卡同一行补上了 20B n-gram 和 2B MTP；AA 说的 150B 以下第一，是 xhigh 档 25 分，前面还有 28 分的 Flash-Next。官宣「约三分之一体量追平」，不能直接当成智力指数也已经追平。
+
+---
+9/9
+我的建议：
+1. 写参数时分开写：35B / 3B 激活，以及模型卡里的 20B n-gram 和 2B MTP
+2. 引用 AA 的 25 分时，注明是 xhigh，默认档是 high
+3. 对比 Flash-Next 时，把官方评测和 AA 智力指数分开写，25 和 28 不要合成「已经追平」
+4. 算 API 成本时，写明用的是国际档 0.06/0.36 还是北京/Global 档 0.057/0.339
+https://x.com/Alibaba_Qwen/status/2128672205282435077
+https://huggingface.co/Qwen/Qwen4-35B-A3B
+https://x.com/ArtificialAnlys/status/2128682939198374000
+https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b
+https://artificialanalysis.ai/models/qwen4-35b-a3b
