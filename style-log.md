@@ -272,3 +272,7 @@
 - 2026-12-03 22:00 | session-isnt-zdr (Claude Managed Agents for Amazon Bedrock：数据留在 AWS，不是零保留)
   | 骨架：胶囊顶栏（CLAUDE MANAGED AGENTS / AMAZON BEDROCK · PREVIEW / What's New · 2026-12-01）+芯片（14 个区域预览 / 工具和代码在你的账户 / Amazon 新闻稿 · 12-02）+巨号标题（珊瑚下划「不是零保留」）+删除线「输入输出留在 AWS，就等于零数据保留」/薄荷信号「会话记录会一直留到你删掉」+三数格 预览·14区 / 不另收费 / ZDR·HIPAA 不符合（第三格珊瑚边高亮）+双栏（不分享给 Anthropic 高亮 / 不管用哪种模型调用保留模式都会留下）+三栏（项目内没有用户隔离 / 预览期没有客户审计权 / 不是 AI Factories）+读数边界左边条+深底判断带+我的建议 2×2+深底通栏结论
   | 配色：背景深松夜 #0c1c18（细点阵+珊瑚/薄荷绿光晕），强调珊瑚 #ff6b57，点缀薄荷绿 #5eead4，卡面暖象牙 #f6f3ec，墨字 #12211c；整卡 1500×2000，无内部 zoom
+
+- 2026-12-04 12:00 | state-holds-plaintext (Anthropic Terraform provider 公开测试：写成代码，提示词仍会进 state)
+  | 骨架：胶囊顶栏（ANTHROPIC / TERRAFORM PROVIDER · PUBLIC BETA / Registry · 2026-12-03）+芯片（当前版本 0.1.0 / 安装源只认 anthropics/anthropic / 本次未实跑 provider）+巨号标题（柿橙下划「提示词仍会进 state」）+删除线「写成代码，就只剩基础设施变更」/靛青信号「state 和 plan 会明文留下系统提示」+三数格 公开测试·0.1.0 / 平台文档 1.11+ · Registry 1.0+ / destroy 归档智能体（第三格柿边高亮）+双栏（官方源 anthropics/anthropic 高亮 / _wo 不进 state，普通变量仍进保存的 plan）+三栏（source 引用的 skill 只存哈希 / Bedrock 是另一套 platform，只有 3 种资源 / 删除保护默认开，需先单独 apply）+读数边界左边条+靛青判断带+我的建议 2×2+靛青底通栏结论
+  | 配色：背景浅雾青纸 #dce9e6（细网格+靛青/柿橙光晕），强调深靛青 #14344d，点缀亮柿橙 #ea580c，卡面 #f5fbf9，墨字 #12181c；整卡 1500×2000，无内部 zoom

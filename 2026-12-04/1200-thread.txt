@@ -1,0 +1,42 @@
+1/9
+Anthropic 的 Terraform provider 进入公开测试。@ClaudeDevs 在 12 月 3 日 22:43 UTC 写：可以把 Claude Managed Agents、工作区和成员写成代码，跟其余基础设施一起做版本管理，每处改动先走 terraform plan。Registry 页标明 2026 年 12 月 3 日发布，当前版本 0.1.0。这不是「写成代码，就只剩基础设施变更」。
+
+---
+2/9
+官方安装源只认 anthropics/anthropic。文档写明，provider 能读到你的 Anthropic 凭证，从别的地址装到的同样可能读到。模块里如果自己的 required_providers 不写这个 source，Terraform 会去找 hashicorp/anthropic，terraform init 会失败。平台文档的快速开始还要装 ant CLI，并用 organization_id 钉死组织：每次 plan 都会核验证书是不是这个组织的，对不上就拒绝执行。
+
+---
+3/9
+行为页「State and plan output」写明：你配置的内容会以明文进 state，plan 输出打出同样的值，包括 pull request 评论和 CI 日志。标成 sensitive 只能从 plan 输出里藏起来，state 里照样存。对 Managed Agents，state 会留下智能体的系统提示、自定义工具 schema、记忆内容，以及用 content 写入的 skill 文件；用 source 引用的 skill 只存哈希。
+
+---
+4/9
+例外是保险库凭证的密钥，以及部署用的 GitHub 仓库 token：它们是以 _wo 结尾的写-only 参数，文档写它们不会进 state 和 plan。操作页补了一句：供给这些参数的变量，除非声明 ephemeral = true，否则仍会被写进保存下来的 plan。Registry 安全节还写，state 会包含 Terraform 读到的每个智能体的 MCP 服务器 URL，包括 anthropic_beta_agents 列出的那些；token 不要写在 URL 里，放到保险库凭证。
+
+---
+5/9
+版本要求不要并成一条。Claude 平台文档写的是 Terraform 1.11 或更新，还要装 ant CLI；有 Managed Agents 资源时，组织还得开通这项。Registry 写的是 Terraform 1.0 或更新，只有设置写-only 密钥才需要 1.11。公开测试期间，资源类型和参数可能改，文档要你提交 .terraform.lock.hcl，自己决定何时升版本。
+
+---
+6/9
+删除保护默认开着，terraform destroy 会直接报错停住。要先把 deletion_protection = false 写进资源并单独 apply，再 destroy。清理页写：这会删除环境，并永久归档智能体。行为页对照表更细：anthropic_beta_agent 会永久归档智能体及其部署；环境、vault、记忆是删除；工作区、服务账号同样是永久归档。
+
+---
+7/9
+默认平台和 Amazon Bedrock 不要当成同一套资源。Registry 写，platform = "bedrock" 时，只用 anthropic_beta_bedrock_agent、anthropic_beta_bedrock_memory_store、anthropic_beta_bedrock_memory 和它们的 data source，这些在别的平台不可用。另有 platform = "aws" 和 platform = "google_cloud"，管的是云上的 Claude 平台资源，需要已有工作区的 workspace_id。资源不能搬到另一个平台、账号、项目或区域。本次按文档核对，没有实跑这个 provider。
+
+---
+8/9
+我的看法：这条的用处，不是「agent 终于能当服务器管了」这样一句话，而是变更审查和泄露面要分开看。plan 能审模型、提示词和工具的改动，是真的。同一份文档也写了，这些内容会以明文进 state，还会出现在 pull request 和 CI 日志里。把 Terraform 当普通配置备份，会把提示词、记忆和成员信息放到不该出现的地方。
+
+---
+9/9
+我的建议：
+1. 安装源写死 anthropics/anthropic，提交 .terraform.lock.hcl
+2. state 放到加密、有锁、权限收紧的远程后端；保存的 plan 和 CI 产物按密钥处理；写-only 变量加上 ephemeral = true
+3. 引用版本要求时，分开写平台文档的 1.11+ 和 Registry 的 1.0+（写-only 要 1.11）
+4. destroy 前先关掉删除保护并单独 apply；智能体是永久归档，环境是删除
+https://x.com/ClaudeDevs/status/2128621163396088106
+https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform
+https://registry.terraform.io/providers/anthropics/anthropic/latest/docs
+https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/behavior

@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/><title>提示词仍会进 state</title><style>
+:root{--bg:#dce9e6;--ink:#14344d;--accent:#ea580c;--card:#f5fbf9;--mute:#4a6670;--deep:#12181c;
+--sans:"Noto Sans CJK SC","Noto Sans SC",sans-serif;--mono:"Noto Sans Mono CJK SC","DejaVu Sans Mono",monospace;}
+*{box-sizing:border-box}html,body{margin:0;width:1500px;height:2000px;overflow:hidden;background:var(--bg)}
+.card{width:1500px;height:2000px;padding:32px 48px 34px;font-family:var(--sans);color:var(--deep);
+display:flex;flex-direction:column;justify-content:space-between;
+background:
+  radial-gradient(circle at 92% 6%,rgba(234,88,12,.20) 0 180px,transparent 520px),
+  radial-gradient(circle at 6% 96%,rgba(20,52,77,.16) 0 190px,transparent 540px),
+  repeating-linear-gradient(0deg,rgba(20,52,77,.05) 0 1px,transparent 1px 22px),
+  repeating-linear-gradient(90deg,rgba(20,52,77,.05) 0 1px,transparent 1px 22px),
+  var(--bg);}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cap{font-family:var(--mono);font-size:18px;font-weight:900;letter-spacing:.1em;padding:8px 16px;border-radius:999px;background:var(--ink);color:#f5fbf9}
+.cap.p{background:var(--accent);color:#fff7f0}
+.cap.o{background:transparent;border:2px solid rgba(20,52,77,.35);color:var(--ink)}
+.dates{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:16px;font-weight:800;letter-spacing:.04em;padding:5px 12px;border-radius:7px;background:rgba(20,52,77,.08);color:var(--ink)}
+h1{margin:0;font-size:62px;line-height:1.08;font-weight:900;letter-spacing:-.03em;color:var(--ink)}
+h1 em{font-style:normal;color:var(--ink);background:linear-gradient(transparent 62%,rgba(234,88,12,.45) 62%)}
+.hrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.strike{font-size:24px;font-weight:900;color:#6b5348;text-decoration:line-through;text-decoration-thickness:4px;text-decoration-color:#b45309}
+.arrow{font-size:24px;font-weight:900;color:var(--ink)}
+.signal{font-size:24px;font-weight:900;background:var(--ink);color:#f5fbf9;padding:6px 14px;border-radius:7px}
+.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rt{background:var(--card);border-radius:14px;padding:16px 18px;border-top:8px solid #b7cfc8}
+.rt.hot{border-top-color:var(--accent);border:3px solid var(--accent);border-top-width:8px}
+.rt .v{font-family:var(--mono);font-size:36px;font-weight:900;letter-spacing:-.04em;line-height:1.05;color:var(--ink)}
+.rt .n{margin-top:8px;font-size:24px;font-weight:900}
+.rt .d{margin-top:4px;font-size:17px;font-weight:700;color:var(--mute);line-height:1.35}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{background:var(--card);border-radius:14px;padding:16px 20px}
+.box .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.1em;color:var(--mute)}
+.box.now{border:3px solid var(--ink)}
+.box.now .k{color:var(--accent)}
+.box .t{margin-top:6px;font-size:28px;font-weight:900;line-height:1.3;color:var(--ink)}
+.box .d{margin-top:6px;font-size:20px;font-weight:700;color:var(--mute);line-height:1.4}
+.loops{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.lp{background:var(--card);border-radius:14px;padding:16px 18px}
+.lp .n{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.08em;color:var(--accent)}
+.lp .t{margin-top:4px;font-size:26px;font-weight:900;color:var(--ink)}
+.lp .d{margin-top:6px;font-size:18px;font-weight:700;line-height:1.4;color:var(--mute)}
+.factor{background:var(--card);border-radius:14px;padding:14px 18px;display:flex;gap:14px;align-items:flex-start;border-left:8px solid var(--ink)}
+.factor .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.1em;color:var(--ink);white-space:nowrap;padding-top:3px}
+.factor .d{font-size:20px;font-weight:700;line-height:1.45}
+.judge{background:var(--ink);color:#f5fbf9;border-radius:14px;padding:16px 22px;border-left:10px solid var(--accent)}
+.judge .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.12em;color:#fdba74}
+.judge .d{margin-top:6px;font-size:24px;font-weight:800;line-height:1.4}
+.tips .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.12em;color:var(--ink);margin-bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tip{background:var(--card);border-radius:12px;padding:14px 18px}
+.tip .n{font-family:var(--mono);font-size:16px;font-weight:900;color:var(--accent)}
+.tip .d{margin-top:5px;font-size:20px;font-weight:800;line-height:1.4;color:var(--ink)}
+.foot{background:var(--ink);color:#f5fbf9;border-radius:14px;padding:16px 24px;font-size:24px;font-weight:800;line-height:1.4}
+</style></head><body><div class="card">
+  <div class="top">
+    <span class="cap">ANTHROPIC</span>
+    <span class="cap p">TERRAFORM PROVIDER · PUBLIC BETA</span>
+    <span class="cap o">Registry · 2026-12-03</span>
+  </div>
+  <div class="dates">
+    <span class="chip">当前版本 0.1.0</span>
+    <span class="chip">安装源只认 anthropics/anthropic</span>
+    <span class="chip">本次未实跑 provider</span>
+  </div>
+  <h1>写成代码了，<em>提示词仍会进 state</em></h1>
+  <div class="hrow">
+    <span class="strike">写成代码，就只剩基础设施变更</span>
+    <span class="arrow">→</span>
+    <span class="signal">state 和 plan 会明文留下系统提示</span>
+  </div>
+  <div class="rates">
+    <div class="rt"><div class="v">公开测试</div><div class="n">Registry 0.1.0</div><div class="d">12 月 3 日发布。资源类型和参数可能改，文档要提交 .terraform.lock.hcl</div></div>
+    <div class="rt"><div class="v">1.11+ / 1.0+</div><div class="n">两处版本要求不要并</div><div class="d">平台文档写 Terraform 1.11+ 和 ant CLI。Registry 写 1.0+，写-only 密钥才要 1.11</div></div>
+    <div class="rt hot"><div class="v">永久归档</div><div class="n">destroy 对智能体做的事</div><div class="d">先关掉删除保护并单独 apply。环境是删除，智能体及其部署是永久归档</div></div>
+  </div>
+  <div class="split">
+    <div class="box now"><div class="k">安装源</div><div class="t">只认 anthropics/anthropic</div><div class="d">从别的地址装到的 provider 能读到凭证。模块里不写这个 source，会去找 hashicorp/anthropic，init 失败。</div></div>
+    <div class="box"><div class="k">写-only 例外</div><div class="t">_wo 不进 state 和 plan</div><div class="d">保险库密钥和部署用的 GitHub token 是例外。供给它们的普通变量，仍会写进保存下来的 plan，要加 ephemeral = true。</div></div>
+  </div>
+  <div class="loops">
+    <div class="lp"><div class="n">state 里有什么</div><div class="t">系统提示是明文</div><div class="d">还有自定义工具 schema、记忆、用 content 写入的 skill。source 引用的 skill 只存哈希。</div></div>
+    <div class="lp"><div class="n">别并错平台</div><div class="t">Bedrock 是另一套</div><div class="d">platform = "bedrock" 只有三种资源和对应 data source，在别的平台不可用。</div></div>
+    <div class="lp"><div class="n">删除保护</div><div class="t">默认是开着的</div><div class="d">直接 destroy 会报错停住。要先写 deletion_protection = false，单独 apply 一次。</div></div>
+  </div>
+  <div class="factor">
+    <div class="k">读数边界</div>
+    <div class="d">本次按平台文档和 Registry 文档核对，没有实跑这个 provider。不要把 Bedrock 托管智能体的会话保留，和这里的 state 明文并成一件事。plan 会把同样的值打到 pull request 和 CI 日志里。</div>
+  </div>
+  <div class="judge">
+    <div class="k">判断</div>
+    <div class="d">plan 能审提示词和工具的改动，是真的。同一份文档也写了，这些内容会以明文进 state。把 Terraform 当普通配置备份，会把提示词和记忆放到不该出现的地方。</div>
+  </div>
+  <div class="tips">
+    <div class="k">我的建议</div>
+    <div class="grid">
+      <div class="tip"><div class="n">01</div><div class="d">安装源写死 anthropics/anthropic，提交 .terraform.lock.hcl</div></div>
+      <div class="tip"><div class="n">02</div><div class="d">state 放加密有锁的远程后端；保存的 plan 和 CI 产物按密钥处理；写-only 变量加 ephemeral = true</div></div>
+      <div class="tip"><div class="n">03</div><div class="d">引用版本要求时，分开写平台文档的 1.11+ 和 Registry 的 1.0+（写-only 要 1.11）</div></div>
+      <div class="tip"><div class="n">04</div><div class="d">destroy 前先关掉删除保护并单独 apply；智能体是永久归档，环境是删除</div></div>
+    </div>
+  </div>
+  <div class="foot">变更能走 plan 了，state 仍会明文留下系统提示。MCP 服务器 URL 也会进 state，token 不要写在地址里。</div>
+</div></body></html>
