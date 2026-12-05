@@ -1,0 +1,42 @@
+1/9
+Anthropic 首席科学家 Jared Kaplan 在 12 月 4 日发了一篇研究笔记，公开自家预训练 loss 曲线，回应 OpenAI 首席科学家 Jakub Pachocki 上月的提议：用 loss（也就是困惑度）给前沿设共用限速。这不是「loss 更低，模型就更强，拿它设限就行」。文里举的对照更硬：按这条线，会先拦住 GPT-4.5，而不是分数更高的 o3。
+
+---
+2/9
+@AnthropicAI 在 12 月 4 日 19:21 UTC 发出这篇《Measuring model capabilities for pacing the frontier》。Pachocki 的原文是 11 月 22 日的《Perplexity and Intelligence》。Kaplan 写，loss 是很好的研究工具，能用来预估预训练结束后模型大概有多强；但拿它当限速线，有三处对不上。两家都是在自己的语料上测 loss，纵坐标不能横着比，只能看各自的走势。
+
+---
+3/9
+文里把 OpenAI 的数摊开了。GPT-4o 和 o1 在 loss 图上被画成同一个点，大约 0.904；o3 只低到 0.902。Anthropic 内部的 AECI（他们对 Epoch Capabilities Index 的内部版）上，这三个是 127、142.5、149。GPT-4.5 的 loss 大约 0.876，比 o3 更低，AECI 却只有 137。按 loss 设限，会先拦住 4.5。大规模 RL 带来的能力跃迁，几乎不反映在 loss 上。
+
+---
+4/9
+自家模型也是这个结构。Claude 3.5、3.6、3.7 Sonnet 的预训练 loss 几乎一样，AECI 分别是 130、133、140。图 2 还写了一句口径：Claude 用的是内部最佳设置，OpenAI 用的是公开设置，两条线不是同一套测法。METR 的估计是，OpenAI 的 loss 自 2026 年初起下降速度大约快了 4 到 10 倍，ECI 没有出现相应的加速。
+
+---
+5/9
+同一篇里给了一个算力数据点：今年发布的大部分 Claude，包括推过能力前沿的，训练用量不到 1e26 FLOPs；很多还明显更少。@Sam_McCandlish 在 16:15 UTC 先写了这段，20:48 UTC 补了一句：这是整次训练，包含预训练和 RL。文里同时写，算力仍是 AI 研发最重要的资源之一。不要把这句话读成「他们已经不需要算力了」。
+
+---
+6/9
+读图有几条边界。Claude 1、3 Opus、3.7 Sonnet 的 loss 测的是接近最终的 checkpoint，不是已发布那份。模型日期按内部发布算，Claude 1 和 2 例外，按公开发布；Fable 5.1 用的是更早的内部版本。图上最低 loss 的内部模型，文里写的是「目前内部在用的最强款」，不是已经对外发布的分数。没有 ECI 数据的那颗 OpenAI 未发布点，不要拿去和已发布模型排座次。
+
+---
+7/9
+Kaplan 列的三个缺点是：loss 看不见 RL 带来的能力；把它当目标，很容易被训练安排、辅助目标和数据分布「做差」，成品却不必变弱；只限预训练会把投入推向更多 RL，而他倾向于认为这条路在对齐上更险。建议是 loss 之外再盯训练后的总体能力（如 ECI）、模型能不能躲开监控，以及 AI 把 AI 研发加速到什么程度、人还在不在环里。任一限度都需要几项指标一起看，并让有员工级权限的外部评估者能复核。
+
+---
+8/9
+我的看法：这条值得看的，不是又多了一张好看的曲线，而是限速线要跟实际能力对上。4.5 和 o3 这组数已经说明，只盯预训练 loss，会把更弱的先拦住、把 RL 拉上来的那档放过去。1e26 这个数据点也只能说明「训练用量被高估了」，不能单独当成能力或安全的门槛。
+
+---
+9/9
+我的建议：
+1. 引用 4.5 / o3 时，把 loss 和 AECI 分开写，不要说成「loss 更低就是更强」
+2. 两家的 loss 高度不要横比；Claude 与 OpenAI 的 AECI 口径也不要并成同一套测法
+3. 说 1e26 时写明：整次训练，含预训练和 RL；很多还明显更少；文里没有给出具体美元成本
+4. 图上的未发布内部点，按「内部在用」来读，不要当成已经交卷的产品分数
+https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+https://x.com/AnthropicAI/status/2128932614069444731
+https://x.com/Sam_McCandlish/status/2128885908955160845
+https://openai.com/index/perplexity-and-intelligence/

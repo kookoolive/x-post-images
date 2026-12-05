@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/><title>按 loss 设限，会先拦住 4.5</title><style>
+:root{--bg:#e4e0ee;--ink:#6b1230;--accent:#2d6a4f;--card:#fbf9ff;--mute:#6a5a70;--deep:#16121a;
+--sans:"Noto Sans CJK SC","Noto Sans SC",sans-serif;--mono:"Noto Sans Mono CJK SC","DejaVu Sans Mono",monospace;}
+*{box-sizing:border-box}html,body{margin:0;width:1500px;height:2000px;overflow:hidden;background:var(--bg)}
+.card{width:1500px;height:2000px;padding:32px 48px 34px;font-family:var(--sans);color:var(--deep);
+display:flex;flex-direction:column;justify-content:space-between;
+background:
+  radial-gradient(circle at 92% 6%,rgba(107,18,48,.18) 0 180px,transparent 520px),
+  radial-gradient(circle at 6% 96%,rgba(45,106,79,.16) 0 190px,transparent 540px),
+  repeating-linear-gradient(135deg,rgba(107,18,48,.045) 0 1px,transparent 1px 22px),
+  var(--bg);}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cap{font-family:var(--mono);font-size:18px;font-weight:900;letter-spacing:.1em;padding:8px 16px;border-radius:999px;background:var(--ink);color:#fbf9ff}
+.cap.p{background:var(--accent);color:#f4fff8}
+.cap.o{background:transparent;border:2px solid rgba(107,18,48,.35);color:var(--ink)}
+.dates{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:16px;font-weight:800;letter-spacing:.04em;padding:5px 12px;border-radius:7px;background:rgba(107,18,48,.08);color:var(--ink)}
+h1{margin:0;font-size:62px;line-height:1.08;font-weight:900;letter-spacing:-.03em;color:var(--ink)}
+h1 em{font-style:normal;color:var(--ink);background:linear-gradient(transparent 62%,rgba(45,106,79,.45) 62%)}
+.hrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.strike{font-size:24px;font-weight:900;color:#6b5348;text-decoration:line-through;text-decoration-thickness:4px;text-decoration-color:#9f1239}
+.arrow{font-size:24px;font-weight:900;color:var(--ink)}
+.signal{font-size:24px;font-weight:900;background:var(--ink);color:#fbf9ff;padding:6px 14px;border-radius:7px}
+.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rt{background:var(--card);border-radius:14px;padding:16px 18px;border-top:8px solid #cfc6d8}
+.rt.hot{border-top-color:var(--accent);border:3px solid var(--accent);border-top-width:8px}
+.rt .v{font-family:var(--mono);font-size:34px;font-weight:900;letter-spacing:-.04em;line-height:1.05;color:var(--ink)}
+.rt .n{margin-top:8px;font-size:24px;font-weight:900}
+.rt .d{margin-top:4px;font-size:17px;font-weight:700;color:var(--mute);line-height:1.35}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{background:var(--card);border-radius:14px;padding:16px 20px}
+.box .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.1em;color:var(--mute)}
+.box.now{border:3px solid var(--ink)}
+.box.now .k{color:var(--accent)}
+.box .t{margin-top:6px;font-size:28px;font-weight:900;line-height:1.3;color:var(--ink)}
+.box .d{margin-top:6px;font-size:20px;font-weight:700;color:var(--mute);line-height:1.4}
+.loops{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.lp{background:var(--card);border-radius:14px;padding:16px 18px}
+.lp .n{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.08em;color:var(--accent)}
+.lp .t{margin-top:4px;font-size:26px;font-weight:900;color:var(--ink)}
+.lp .d{margin-top:6px;font-size:18px;font-weight:700;line-height:1.4;color:var(--mute)}
+.factor{background:var(--card);border-radius:14px;padding:14px 18px;display:flex;gap:14px;align-items:flex-start;border-left:8px solid var(--ink)}
+.factor .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.1em;color:var(--ink);white-space:nowrap;padding-top:3px}
+.factor .d{font-size:20px;font-weight:700;line-height:1.45}
+.judge{background:var(--ink);color:#fbf9ff;border-radius:14px;padding:16px 22px;border-left:10px solid var(--accent)}
+.judge .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.12em;color:#c8e6d4}
+.judge .d{margin-top:6px;font-size:24px;font-weight:800;line-height:1.4}
+.tips .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.12em;color:var(--ink);margin-bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tip{background:var(--card);border-radius:12px;padding:14px 18px}
+.tip .n{font-family:var(--mono);font-size:16px;font-weight:900;color:var(--accent)}
+.tip .d{margin-top:5px;font-size:20px;font-weight:800;line-height:1.4;color:var(--ink)}
+.foot{background:var(--ink);color:#fbf9ff;border-radius:14px;padding:16px 24px;font-size:24px;font-weight:800;line-height:1.4}
+</style></head><body><div class="card">
+  <div class="top">
+    <span class="cap">ANTHROPIC</span>
+    <span class="cap p">MEASURING CAPABILITIES · PACING</span>
+    <span class="cap o">Kaplan · 2026-12-04</span>
+  </div>
+  <div class="dates">
+    <span class="chip">回应 Pachocki《Perplexity and Intelligence》</span>
+    <span class="chip">AECI 是 Anthropic 内部版 ECI</span>
+    <span class="chip">本次按原文核对，未重绘画布</span>
+  </div>
+  <h1>按 loss 设限，<em>会先拦住 4.5</em></h1>
+  <div class="hrow">
+    <span class="strike">loss 更低，模型就更强</span>
+    <span class="arrow">→</span>
+    <span class="signal">4.5 loss 更低，AECI 却低于 o3</span>
+  </div>
+  <div class="rates">
+    <div class="rt"><div class="v">0.876 / 0.902</div><div class="n">4.5 vs o3 的预训练 loss</div><div class="d">文里写 4.5 大约 0.876，o3 是 0.902。4o 和 o1 被画成同一个点，大约 0.904</div></div>
+    <div class="rt hot"><div class="v">137 vs 149</div><div class="n">同一张 AECI 表</div><div class="d">4.5 是 137，o3 是 149。4o / o1 / o3 分别是 127、142.5、149</div></div>
+    <div class="rt"><div class="v">&lt;1e26</div><div class="n">今年大部分已发布 Claude</div><div class="d">包括推过前沿的。McCandlish 补过：整次训练，含预训练和 RL；很多还明显更少</div></div>
+  </div>
+  <div class="split">
+    <div class="box now"><div class="k">设限会先拦谁</div><div class="t">按 loss，会先拦住 4.5</div><div class="d">大规模 RL 带来的能力跃迁，几乎不反映在预训练 loss 上。只限 loss，会把这档放过去。</div></div>
+    <div class="box"><div class="k">自家对照</div><div class="t">Sonnet loss 接近，分不同</div><div class="d">3.5、3.6、3.7 的预训练 loss 几乎一样，AECI 分别是 130、133、140。</div></div>
+  </div>
+  <div class="loops">
+    <div class="lp"><div class="n">不能横比</div><div class="t">两家 loss 高度不同尺</div><div class="d">各自在自己的语料上测。图 2 里 Claude 用内部最佳设置，OpenAI 用公开设置，也不是同一套。</div></div>
+    <div class="lp"><div class="n">1e26 口径</div><div class="t">含预训练和 RL</div><div class="d">文里同时写，算力仍是最重要的资源之一。没有给出这次训练的美元成本。</div></div>
+    <div class="lp"><div class="n">未发布的点</div><div class="t">不是交卷的产品分</div><div class="d">图上最低 loss 的内部模型，文里写的是目前内部在用的最强款，不是已经对外发布的分数。</div></div>
+  </div>
+  <div class="factor">
+    <div class="k">读数边界</div>
+    <div class="d">本次按 Kaplan 原文和 McCandlish 原帖核对，没有重绘画布，也没有采用文中未写出的读图数字。Claude 1、3 Opus、3.7 的 loss 测的是接近最终的 checkpoint。Fable 5.1 用的是更早的内部版本。</div>
+  </div>
+  <div class="judge">
+    <div class="k">判断</div>
+    <div class="d">loss 适合用来预估预训练后的强度，不适合单独拿来当限速线。只盯这一项，会先拦住更弱的 4.5，把 RL 拉上来的那档放过去。</div>
+  </div>
+  <div class="tips">
+    <div class="k">我的建议</div>
+    <div class="grid">
+      <div class="tip"><div class="n">01</div><div class="d">引用 4.5 / o3 时，把 loss 和 AECI 分开写，不要说成「loss 更低就是更强」</div></div>
+      <div class="tip"><div class="n">02</div><div class="d">两家的 loss 高度不要横比；Claude 与 OpenAI 的 AECI 口径也不要并成同一套测法</div></div>
+      <div class="tip"><div class="n">03</div><div class="d">说 1e26 时写明：整次训练，含预训练和 RL；很多还明显更少；文里没有美元成本</div></div>
+      <div class="tip"><div class="n">04</div><div class="d">图上的未发布内部点，按「内部在用」来读，不要当成已经交卷的产品分数</div></div>
+    </div>
+  </div>
+  <div class="foot">按 loss 设限，会先拦住 GPT-4.5，不是 AECI 更高的 o3。</div>
+</div></body></html>
