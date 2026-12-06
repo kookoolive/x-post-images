@@ -1,0 +1,47 @@
+# 可发全文（已按 Buffer 280 加权压过；CJK 计 2，链接计 23）
+
+1/9
+论文 Freehand（arXiv:2612.02442）写，在 11 个前沿设定上，分数和单任务成本都优于 Codex、Claude Code 和 Gemini CLI：均分高 5.1 分，相对官方套件成本低 49%（3.73 美元对 7.34 美元）。不要据此读成「官方 harness 可以扔掉」。弱一档模型上，结论是反的。
+
+---
+
+2/9
+设计只留三样：约 200 词只写运行时，不规定工作流；一个 bash，超时由模型自定；对话历史是可编辑文件。每轮只汇报上下文、token、费用和时间，不下达指令。Table 1：Codex 约 15.1K 前缀、23 个工具，Claude Code 约 8.5K、22 个，Freehand 约 0.35K、1 个 bash。
+
+---
+
+3/9
+五个域、11 个设定，全部 high reasoning。GPT-6-astra 和 Opus 5.5 跑满 Terminal-Bench 4、Science、Agents' Last Exam、OSWorld 2.1、AutomationBench；Gemini 4 Carbon 只跑第一项。前沿 191 轮，弱档 30 轮另评，不要混用。同一套提示和接口，未按模型或域调参。
+
+---
+
+4/9
+相对官方套件，11 个设定分数和成本都更好。分差最大的三处：OSWorld 2.1 上 Astra 高 7.9 分（76.2 对 68.3），Terminal-Bench 4 上 Carbon 高 7.6 分（57.1 对 49.5），Opus 高 7.0 分（61.9 对 54.9）。Science 上 Opus 只高 0.9 分，不要写成全面大胜。
+
+---
+
+5/9
+反转只出现在 Terminal-Bench 4，各 5 轮。弱档：Sol 上 Codex 34.9% 对 Freehand 29.2%，高 5.7 分；Sonnet 5.5 上 Claude Code 41.6% 对 34.9%，高 6.7 分；V4.1 Flash 上官方 28.9% 对 23.8%，高 5.1 分。前沿侧反过来：Astra 高 2.5 分（57.1 对 54.6），Opus 高 7.0 分，Carbon 高 7.6 分。
+
+---
+
+6/9
+同一份 DeepSeek Harness 0.2.2rc2，在 Flash 上比 Freehand 高 5.1 分，在 Astra 上低 6.0 分、Opus 上低 4.4 分。论文说这反映的是模型能力，不是 harness 写得差。只给 bash 也不够：mini-swe-agent 仍写死工作流和超时，Astra 的 TB4 上 53.7 分、4.21 美元，Freehand 是 57.1 分、3.12 美元。
+
+---
+
+7/9
+像任何有 shell 的 agent 一样，Freehand 要跑在隔离容器或虚拟机里，凭证范围收窄；论文实验都是这样跑的。怎么解题交给模型，权限和沙箱由执行环境强制。若看到 3.23 美元或 63.2%，那是不含 Carbon 的十个设定，不要和 49%、3.73 对 7.34 混用。本次未实跑。
+
+---
+
+8/9
+我的看法：11 项全赢可以记，但不能拿它当「官方套件过时了」的证据。这篇把分界画在模型能力上：弱一档还靠预设兜底，到了 Astra、Opus、Carbon，同样的预设就会把更好的临场判断压住。换默认 harness 之前，先对上自己用的是哪一档模型。
+
+---
+
+9/9
+建议：引用 +5.1 和 −49% 时写明是相对官方套件、11 个前沿设定，成本是 3.73 对 7.34 美元；同时写上弱档 TB4 的反转，官方高 5.1 到 6.7 分；只给 bash 不是充分条件；沙箱按执行环境来收，不要写成可无隔离上生产。
+https://arxiv.org/abs/2612.02442
+https://microsoft.github.io/FreeHand/
+https://github.com/microsoft/FreeHand
