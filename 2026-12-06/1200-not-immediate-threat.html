@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/><title>不是立刻威胁公众</title><style>
+:root{--bg:#101418;--ink:#a3e635;--accent:#fb923c;--card:#f6f3eb;--mute:#5c564e;--deep:#141410;--paper:#f6f3eb;
+--sans:"Noto Sans CJK SC","Noto Sans SC",sans-serif;--mono:"Noto Sans Mono CJK SC","DejaVu Sans Mono",monospace;}
+*{box-sizing:border-box}html,body{margin:0;width:1500px;height:2000px;overflow:hidden;background:var(--bg)}
+.card{width:1500px;height:2000px;padding:32px 48px 34px;font-family:var(--sans);color:var(--paper);
+display:flex;flex-direction:column;justify-content:space-between;
+background:
+  radial-gradient(circle at 92% 6%,rgba(163,230,53,.20) 0 180px,transparent 520px),
+  radial-gradient(circle at 8% 96%,rgba(251,146,60,.16) 0 190px,transparent 540px),
+  repeating-linear-gradient(-45deg,rgba(163,230,53,.045) 0 1px,transparent 1px 18px),
+  var(--bg);}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cap{font-family:var(--mono);font-size:18px;font-weight:900;letter-spacing:.1em;padding:8px 16px;border-radius:999px;background:var(--ink);color:#101418}
+.cap.p{background:var(--accent);color:#2a1408}
+.cap.o{background:transparent;border:2px solid rgba(163,230,53,.45);color:var(--ink)}
+.dates{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:16px;font-weight:800;letter-spacing:.04em;padding:5px 12px;border-radius:7px;background:rgba(163,230,53,.12);color:var(--ink)}
+h1{margin:0;font-size:62px;line-height:1.08;font-weight:900;letter-spacing:-.03em;color:var(--paper)}
+h1 em{font-style:normal;color:var(--paper);background:linear-gradient(transparent 62%,rgba(163,230,53,.55) 62%)}
+.hrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.strike{font-size:24px;font-weight:900;color:#9aa3b0;text-decoration:line-through;text-decoration-thickness:4px;text-decoration-color:#fb923c}
+.arrow{font-size:24px;font-weight:900;color:var(--ink)}
+.signal{font-size:24px;font-weight:900;background:var(--ink);color:#101418;padding:6px 14px;border-radius:7px}
+.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rt{background:var(--card);border-radius:14px;padding:16px 18px;border-top:8px solid #d9d0c2;color:var(--deep)}
+.rt.hot{border-top-color:var(--accent);border:3px solid var(--accent);border-top-width:8px}
+.rt .v{font-family:var(--mono);font-size:34px;font-weight:900;letter-spacing:-.04em;line-height:1.05;color:#141410}
+.rt .n{margin-top:8px;font-size:24px;font-weight:900}
+.rt .d{margin-top:4px;font-size:17px;font-weight:700;color:var(--mute);line-height:1.35}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{background:var(--card);border-radius:14px;padding:16px 20px;color:var(--deep)}
+.box .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.1em;color:var(--mute)}
+.box.now{border:3px solid var(--ink)}
+.box.now .k{color:#4d7c0f}
+.box .t{margin-top:6px;font-size:28px;font-weight:900;line-height:1.3;color:#141410}
+.box .d{margin-top:6px;font-size:20px;font-weight:700;color:var(--mute);line-height:1.4}
+.loops{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.lp{background:var(--card);border-radius:14px;padding:16px 18px;color:var(--deep)}
+.lp .n{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.08em;color:#c2410c}
+.lp .t{margin-top:4px;font-size:26px;font-weight:900;color:#141410}
+.lp .d{margin-top:6px;font-size:18px;font-weight:700;line-height:1.4;color:var(--mute)}
+.factor{background:var(--card);border-radius:14px;padding:14px 18px;display:flex;gap:14px;align-items:flex-start;border-left:8px solid var(--ink);color:var(--deep)}
+.factor .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.1em;color:#4d7c0f;white-space:nowrap;padding-top:3px}
+.factor .d{font-size:20px;font-weight:700;line-height:1.45}
+.judge{background:#0c1016;color:var(--paper);border-radius:14px;padding:16px 22px;border-left:10px solid var(--ink)}
+.judge .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.12em;color:var(--ink)}
+.judge .d{margin-top:6px;font-size:24px;font-weight:800;line-height:1.4}
+.tips .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.12em;color:var(--ink);margin-bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tip{background:var(--card);border-radius:12px;padding:14px 18px}
+.tip .n{font-family:var(--mono);font-size:16px;font-weight:900;color:#c2410c}
+.tip .d{margin-top:5px;font-size:20px;font-weight:800;line-height:1.4;color:#141410}
+.foot{background:#0c1016;color:var(--paper);border-radius:14px;padding:16px 24px;font-size:24px;font-weight:800;line-height:1.4}
+</style></head><body><div class="card">
+  <div class="top">
+    <span class="cap">OPENAI × ANTHROPIC</span>
+    <span class="cap p">JOINT STATEMENT · CRYPTOGRAPHY</span>
+    <span class="cap o">未发布模型上的测试 · 2026-12-05</span>
+  </div>
+  <div class="dates">
+    <span class="chip">@AnthropicAI · @OpenAI · 17:21 UTC</span>
+    <span class="chip">12 月 2 日政府声明已提及</span>
+    <span class="chip">方法与发现时间线未公布</span>
+  </div>
+  <h1>找到了弱点，<em>不是立刻威胁公众</em></h1>
+  <div class="hrow">
+    <span class="strike">互联网加密已经被 AI 解开了</span>
+    <span class="arrow">→</span>
+    <span class="signal">弱点一直在数学里，也不影响后量子标准</span>
+  </div>
+  <div class="rates">
+    <div class="rt"><div class="v">分别发现</div><div class="n">未发布模型上</div><div class="d">最近几个月，两家在测试未发布模型时分开找到。声明写明：弱点在底层数学里，而且一直存在</div></div>
+    <div class="rt"><div class="v">不影响 NIST</div><div class="n">后量子标准</div><div class="d">新标准依据另一套数学原则，不共享这些弱点。跟 Anthropic 近期格密码论文也不是同一件事</div></div>
+    <div class="rt hot"><div class="v">2027 上半年</div><div class="n">自家迁移提前到这时</div><div class="d">从几年后提前到 2027 年上半年，关键系统更早。这是他们自己的时间表，不是全网强制截止日</div></div>
+  </div>
+  <div class="split">
+    <div class="box now"><div class="k">12 月 2 日政府口径</div><div class="t">不是立即、广泛的威胁</div><div class="d">CISA、NSA 和白宫网络总监办公室联合声明：与这些公司磋商后的评估是，近期超级智能进展不构成对现有密码的立即、广泛威胁。</div></div>
+    <div class="box"><div class="k">两家自己划的边界</div><div class="t">不是立刻威胁公众</div><div class="d">已向美国政府报告，并就披露内容和时机密切磋商。方法与确切发现时间线都没有公布。</div></div>
+  </div>
+  <div class="loops">
+    <div class="lp"><div class="n">弱点在哪</div><div class="t">底层数学里，一直存在</div><div class="d">不是新造出来的洞。声明没有点名是哪一类算法，也没有给出可复现步骤。</div></div>
+    <div class="lp"><div class="n">不要并错对象</div><div class="t">不是格密码那批论文</div><div class="d">声明写明，这些弱点与 Anthropic 近期的格密码论文无关。</div></div>
+    <div class="lp"><div class="n">该加速的是</div><div class="t">迁到后量子标准</div><div class="d">NSA 同一天要求国家安全系统立刻加快迁移，并点出固件签名和硬件根信任事后难改。</div></div>
+  </div>
+  <div class="factor">
+    <div class="k">读数边界</div>
+    <div class="d">不能把这篇不公开方法的声明，读成 RSA 或某条曲线已经失效；外界对具体算法的猜测不在官方口径里。NSA「先收集密文、以后再解」是加快后量子迁移的背景，不要单独读成这些弱点现在就能批量解开现网密文。</div>
+  </div>
+  <div class="judge">
+    <div class="k">判断</div>
+    <div class="d">这条该先钉住范围，不要先看标题。两家分开找到、弱点一直在数学里、不影响 NIST 后量子标准、不是立刻威胁公众——这四句是声明自己划的边界。</div>
+  </div>
+  <div class="tips">
+    <div class="k">我的建议</div>
+    <div class="grid">
+      <div class="tip"><div class="n">01</div><div class="d">转述时写明：未发布模型、分别发现、不是立刻威胁公众、不影响 NIST 后量子标准</div></div>
+      <div class="tip"><div class="n">02</div><div class="d">不要和近期格密码论文并成一件事，也不要把未证实的算法点名写进官方发现</div></div>
+      <div class="tip"><div class="n">03</div><div class="d">2027 上半年是两家自己系统的迁移时间，关键系统更早；不要写成全行业强制截止日</div></div>
+      <div class="tip"><div class="n">04</div><div class="d">方法未公开，没法按这篇声明去做漏洞验证，或宣称某类算法已被攻破</div></div>
+    </div>
+  </div>
+  <div class="foot">发现的是一直在数学里的弱点。官方口径仍是「不是立刻威胁公众」；该加速的是迁到不共享这些弱点的后量子标准，不是把标题读成加密已经失效。</div>
+</div></body></html>
