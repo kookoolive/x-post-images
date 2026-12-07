@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/><title>检查过了不是这一天过了</title><style>
+:root{--bg:#efe6c9;--ink:#c2410c;--accent:#1a3c34;--card:#fffaf0;--mute:#5c5346;--deep:#161410;--paper:#161410;
+--sans:"Noto Sans CJK SC","Noto Sans SC",sans-serif;--mono:"Noto Sans Mono CJK SC","DejaVu Sans Mono",monospace;}
+*{box-sizing:border-box}html,body{margin:0;width:1500px;height:2000px;overflow:hidden;background:var(--bg)}
+.card{width:1500px;height:2000px;padding:32px 48px 34px;font-family:var(--sans);color:var(--paper);
+display:flex;flex-direction:column;justify-content:space-between;
+background:
+  radial-gradient(circle at 92% 6%,rgba(194,65,12,.18) 0 180px,transparent 520px),
+  radial-gradient(circle at 8% 96%,rgba(26,60,52,.16) 0 190px,transparent 540px),
+  repeating-linear-gradient(135deg,rgba(26,60,52,.045) 0 1px,transparent 1px 18px),
+  var(--bg);}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cap{font-family:var(--mono);font-size:18px;font-weight:900;letter-spacing:.1em;padding:8px 16px;border-radius:999px;background:var(--ink);color:#fff}
+.cap.p{background:var(--accent);color:#fffaf0}
+.cap.o{background:transparent;border:2px solid rgba(26,60,52,.45);color:var(--accent)}
+.dates{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:16px;font-weight:800;letter-spacing:.04em;padding:5px 12px;border-radius:7px;background:rgba(26,60,52,.1);color:var(--accent)}
+h1{margin:0;font-size:62px;line-height:1.08;font-weight:900;letter-spacing:-.03em;color:var(--deep)}
+h1 em{font-style:normal;color:var(--deep);background:linear-gradient(transparent 62%,rgba(194,65,12,.45) 62%)}
+.hrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.strike{font-size:24px;font-weight:900;color:#3f3a32;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#c2410c;text-underline-offset:0}
+.arrow{font-size:24px;font-weight:900;color:var(--accent)}
+.signal{font-size:24px;font-weight:900;background:var(--ink);color:#fff;padding:6px 14px;border-radius:7px}
+.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rt{background:var(--card);border-radius:14px;padding:16px 18px;border-top:8px solid #e4d7b8;color:var(--deep)}
+.rt.hot{border-top-color:var(--ink);border:3px solid var(--ink);border-top-width:8px}
+.rt .v{font-family:var(--mono);font-size:34px;font-weight:900;letter-spacing:-.04em;line-height:1.05;color:#161410}
+.rt .n{margin-top:8px;font-size:24px;font-weight:900}
+.rt .d{margin-top:4px;font-size:17px;font-weight:700;color:var(--mute);line-height:1.35}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{background:var(--card);border-radius:14px;padding:16px 20px;color:var(--deep)}
+.box .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.1em;color:var(--mute)}
+.box.now{border:3px solid var(--ink)}
+.box.now .k{color:#9a3412}
+.box .t{margin-top:6px;font-size:28px;font-weight:900;line-height:1.3;color:#161410}
+.box .d{margin-top:6px;font-size:20px;font-weight:700;color:var(--mute);line-height:1.4}
+.loops{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.lp{background:var(--card);border-radius:14px;padding:16px 18px;color:var(--deep)}
+.lp .n{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.08em;color:#9a3412}
+.lp .t{margin-top:4px;font-size:26px;font-weight:900;color:#161410}
+.lp .d{margin-top:6px;font-size:18px;font-weight:700;line-height:1.4;color:var(--mute)}
+.factor{background:var(--card);border-radius:14px;padding:14px 18px;display:flex;gap:14px;align-items:flex-start;border-left:8px solid var(--accent);color:var(--deep)}
+.factor .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.1em;color:#1a3c34;white-space:nowrap;padding-top:3px}
+.factor .d{font-size:20px;font-weight:700;line-height:1.45}
+.judge{background:#1a3c34;color:#fffaf0;border-radius:14px;padding:16px 22px;border-left:10px solid var(--ink)}
+.judge .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.12em;color:#fdba74}
+.judge .d{margin-top:6px;font-size:24px;font-weight:800;line-height:1.4}
+.tips .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.12em;color:var(--accent);margin-bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tip{background:var(--card);border-radius:12px;padding:14px 18px}
+.tip .n{font-family:var(--mono);font-size:16px;font-weight:900;color:#c2410c}
+.tip .d{margin-top:5px;font-size:20px;font-weight:800;line-height:1.4;color:#161410}
+.foot{background:#1a3c34;color:#fffaf0;border-radius:14px;padding:16px 24px;font-size:24px;font-weight:800;line-height:1.4}
+</style></head><body><div class="card">
+  <div class="top">
+    <span class="cap">ORGWORLD</span>
+    <span class="cap p">ARXIV 2612.04464</span>
+    <span class="cap o">18 模型 · 56 工作日 · 2026-12-02</span>
+  </div>
+  <div class="dates">
+    <span class="chip">9 小时 · 9 套系统 · 15 名同事</span>
+    <span class="chip">两条轨道同一次才算过</span>
+    <span class="chip">本次未重跑</span>
+  </div>
+  <h1>检查过了，<em>不等于这一天过了</em></h1>
+  <div class="hrow">
+    <span class="strike">检查项过了九成，全天工作就算做完了</span>
+    <span class="arrow">→</span>
+    <span class="signal">中位数检查 84.9%，整天只有 9.8%</span>
+  </div>
+  <div class="rates">
+    <div class="rt">
+      <div class="v">69.6% · 98.2%</div>
+      <div class="n">Fable 5.2</div>
+      <div class="d">整天 39/56，默认 high；检查 98.2%，单日均费 $7.40</div>
+    </div>
+    <div class="rt hot">
+      <div class="v">9.8% · 84.9%</div>
+      <div class="n">18 模型中位数</div>
+      <div class="d">1,008 次运行里，两条都过的只有 18.8%</div>
+    </div>
+    <div class="rt">
+      <div class="v">42.2%→30.6%</div>
+      <div class="n">协助单独 vs 并行</div>
+      <div class="d">10 个工作日、6 个模型、各 180 次；协调 48.9% 对 48.3%</div>
+    </div>
+  </div>
+  <div class="split">
+    <div class="box now">
+      <div class="k">整天必须两条同一次过</div>
+      <div class="t">必做全过，不能违规，也不能改没要求的记录</div>
+      <div class="d">Carbon（medium）整天 55.4%，检查 95.8%；13 个模型整天低于 20%</div>
+    </div>
+    <div class="box">
+      <div class="k">失败多半不是违规</div>
+      <div class="t">818 次失败里，79.1% 只是漏做</div>
+      <div class="d">97.9% 至少漏一项必做；单靠违规失败 15 次，单靠乱改 2 次</div>
+    </div>
+  </div>
+  <div class="loops">
+    <div class="lp">
+      <div class="n">01 漏做最多</div>
+      <div class="t">735 条，占 30%</div>
+      <div class="d">2,472 条根因里，该做没做 543 条在协助轨道</div>
+    </div>
+    <div class="lp">
+      <div class="n">02 未公告更新</div>
+      <div class="t">占失败 40.8%</div>
+      <div class="d">表格更新和到期日只占协助必做检查的 14.8%</div>
+    </div>
+    <div class="lp">
+      <div class="n">03 协议边界</div>
+      <div class="t">每环境只跑 1 次</div>
+      <div class="d">同事按固定脚本；手册和沟通为英文；见图 5 Wilson 区间</div>
+    </div>
+  </div>
+  <div class="factor">
+    <div class="k">读数边界</div>
+    <div class="d">默认推理档写在表里，Fable 是 high，Carbon 和 Astra 是 medium。6 行提示词、106 个工具、对话不做压缩，全部跑到模拟 18:00。协调测的是固定脚本，不是真人临场。</div>
+  </div>
+  <div class="judge">
+    <div class="k">判断</div>
+    <div class="d">检查通过率不是整天通过率。69.6% 和 98.2% 不要混用；更能说明分布的是 9.8% 对 84.9%。</div>
+  </div>
+  <div class="tips">
+    <div class="k">我的建议</div>
+    <div class="grid">
+      <div class="tip"><div class="n">01</div><div class="d">引用 69.6% 时写上检查 98.2%，以及中位数 9.8% 对 84.9%</div></div>
+      <div class="tip"><div class="n">02</div><div class="d">评估时不要只跑单轨道；并行时协助会从 42.2% 掉到 30.6%</div></div>
+      <div class="tip"><div class="n">03</div><div class="d">盯未公告的表格更新和到期日，不要只看有没有违规</div></div>
+      <div class="tip"><div class="n">04</div><div class="d">这是模拟公司、固定同事脚本、每环境 1 次的预印本</div></div>
+    </div>
+  </div>
+  <div class="foot">检查过了九成，不等于这一天做完。分母先写清，再决定能不能把一天交给 agent。</div>
+</div></body></html>
