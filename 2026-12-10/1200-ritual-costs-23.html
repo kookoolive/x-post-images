@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/><title>再查一遍在烧钱</title><style>
+:root{--bg:#dde8df;--ink:#fb7185;--accent:#3b1f4a;--card:#f7fbf7;--mute:#5a635c;--deep:#14161a;--paper:#14161a;
+--sans:"Noto Sans CJK SC","Noto Sans SC",sans-serif;--mono:"Noto Sans Mono CJK SC","DejaVu Sans Mono",monospace;}
+*{box-sizing:border-box}html,body{margin:0;width:1500px;height:2000px;overflow:hidden;background:var(--bg)}
+.card{width:1500px;height:2000px;padding:32px 48px 34px;font-family:var(--sans);color:var(--paper);
+display:flex;flex-direction:column;justify-content:space-between;
+background:
+  radial-gradient(circle at 92% 6%,rgba(251,113,133,.20) 0 180px,transparent 520px),
+  radial-gradient(circle at 8% 96%,rgba(59,31,74,.14) 0 190px,transparent 540px),
+  repeating-linear-gradient(90deg,rgba(59,31,74,.04) 0 1px,transparent 1px 18px),
+  var(--bg);}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cap{font-family:var(--mono);font-size:18px;font-weight:900;letter-spacing:.1em;padding:8px 16px;border-radius:999px;background:var(--ink);color:#fff}
+.cap.p{background:var(--accent);color:#f7fbf7}
+.cap.o{background:transparent;border:2px solid rgba(59,31,74,.45);color:var(--accent)}
+.dates{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:16px;font-weight:800;letter-spacing:.04em;padding:5px 12px;border-radius:7px;background:rgba(59,31,74,.1);color:var(--accent)}
+h1{margin:0;font-size:62px;line-height:1.08;font-weight:900;letter-spacing:-.03em;color:var(--deep)}
+h1 em{font-style:normal;color:var(--deep);background:linear-gradient(transparent 62%,rgba(251,113,133,.5) 62%)}
+.hrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.strike{font-size:24px;font-weight:900;color:#3f463f;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#fb7185}
+.arrow{font-size:24px;font-weight:900;color:var(--accent)}
+.signal{font-size:24px;font-weight:900;background:var(--accent);color:#f7fbf7;padding:6px 14px;border-radius:7px}
+.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rt{background:var(--card);border-radius:14px;padding:16px 18px;border-top:8px solid #c5d4c8;color:var(--deep)}
+.rt.hot{border-top-color:var(--ink);border:3px solid var(--ink);border-top-width:8px}
+.rt .v{font-family:var(--mono);font-size:34px;font-weight:900;letter-spacing:-.04em;line-height:1.05;color:#14161a}
+.rt .n{margin-top:8px;font-size:24px;font-weight:900}
+.rt .d{margin-top:4px;font-size:17px;font-weight:700;color:var(--mute);line-height:1.35}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{background:var(--card);border-radius:14px;padding:16px 20px;color:var(--deep)}
+.box .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.1em;color:var(--mute)}
+.box.now{border:3px solid var(--ink)}
+.box.now .k{color:#be123c}
+.box .t{margin-top:6px;font-size:28px;font-weight:900;line-height:1.3;color:#14161a}
+.box .d{margin-top:6px;font-size:20px;font-weight:700;color:var(--mute);line-height:1.4}
+.loops{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.lp{background:var(--card);border-radius:14px;padding:16px 18px;color:var(--deep)}
+.lp .n{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.08em;color:#be123c}
+.lp .t{margin-top:4px;font-size:26px;font-weight:900;color:#14161a}
+.lp .d{margin-top:6px;font-size:18px;font-weight:700;line-height:1.4;color:var(--mute)}
+.factor{background:var(--card);border-radius:14px;padding:14px 18px;display:flex;gap:14px;align-items:flex-start;border-left:8px solid var(--accent);color:var(--deep)}
+.factor .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.1em;color:#3b1f4a;white-space:nowrap;padding-top:3px}
+.factor .d{font-size:20px;font-weight:700;line-height:1.45}
+.judge{background:#3b1f4a;color:#f7fbf7;border-radius:14px;padding:16px 22px;border-left:10px solid var(--ink)}
+.judge .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.12em;color:#fda4af}
+.judge .d{margin-top:6px;font-size:24px;font-weight:800;line-height:1.4}
+.tips .k{font-family:var(--mono);font-size:14px;font-weight:900;letter-spacing:.12em;color:var(--accent);margin-bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tip{background:var(--card);border-radius:12px;padding:14px 18px}
+.tip .n{font-family:var(--mono);font-size:16px;font-weight:900;color:#fb7185}
+.tip .d{margin-top:5px;font-size:20px;font-weight:800;line-height:1.4;color:#14161a}
+.foot{background:#3b1f4a;color:#f7fbf7;border-radius:14px;padding:16px 24px;font-size:24px;font-weight:800;line-height:1.4}
+</style></head><body><div class="card">
+  <div class="top">
+    <span class="cap">ANTHROPIC</span>
+    <span class="cap p">UNHOBBLING HARNESSES</span>
+    <span class="cap o">Lance Martin · 2026-12-08</span>
+  </div>
+  <div class="dates">
+    <span class="chip">客服台玩具基准</span>
+    <span class="chip">44 张单均摊</span>
+    <span class="chip">本次未重跑</span>
+  </div>
+  <h1>「再查一遍」，<em>在烧钱</em></h1>
+  <div class="hrow">
+    <span class="strike">检查越多越稳</span>
+    <span class="arrow">→</span>
+    <span class="signal">成本涨了，准度没动</span>
+  </div>
+  <div class="rates">
+    <div class="rt">
+      <div class="v">+23%</div>
+      <div class="n">验证仪式</div>
+      <div class="d">退款/升级后再查订单；Opus 5.5；准度无提升</div>
+    </div>
+    <div class="rt hot">
+      <div class="v">+89%</div>
+      <div class="n">逐步评审</div>
+      <div class="d">每次工具调用都过评审；准度同样没升</div>
+    </div>
+    <div class="rt">
+      <div class="v">删掉 80%+</div>
+      <div class="n">Claude Code 系统提示</div>
+      <div class="d">Opus 5 / Fable 5；编码评测无可测掉分</div>
+    </div>
+  </div>
+  <div class="split">
+    <div class="box now">
+      <div class="k">验证仪式</div>
+      <div class="t">为补旧缺口加的「再查一遍」</div>
+      <div class="d">从 Opus 5 起模型会自查；文档已建议删掉这类仪式指令</div>
+    </div>
+    <div class="box">
+      <div class="k">逐步评审</div>
+      <div class="t">中间每步过审，不如终局验收</div>
+      <div class="d">可用 /goal 或 Managed Agents 动态工作流做完成检查</div>
+    </div>
+  </div>
+  <div class="loops">
+    <div class="lp">
+      <div class="n">01 强制专员</div>
+      <div class="t">约 +55%</div>
+      <div class="d">专员查完，主 agent 常再查同一订单</div>
+    </div>
+    <div class="lp">
+      <div class="n">02 预算过小</div>
+      <div class="t">6k → 41%</div>
+      <div class="d">后 5 张 37/90；40k 则 90/90</div>
+    </div>
+    <div class="lp">
+      <div class="n">03 助推词</div>
+      <div class="t">约 +11%</div>
+      <div class="d">「格外小心」多查退款史；用 effort 控力度</div>
+    </div>
+  </div>
+  <div class="factor">
+    <div class="k">读数边界</div>
+    <div class="d">数字来自博文里的客服台玩具基准与内部编码评测，未在本仓库重跑。23% / 89% 是按单均摊，不是你线上 SLA。删结构前保留完成标准与失败回灌。</div>
+  </div>
+  <div class="judge">
+    <div class="k">判断</div>
+    <div class="d">补丁不是永远正确。模型强了以后，多余结构常变成账单，不是保险。</div>
+  </div>
+  <div class="tips">
+    <div class="k">我的建议</div>
+    <div class="grid">
+      <div class="tip"><div class="n">01</div><div class="d">引用 23% / 89% 时写上客服台基准和 44 张单</div></div>
+      <div class="tip"><div class="n">02</div><div class="d">上线前跑 prompt-audit / harness-audit</div></div>
+      <div class="tip"><div class="n">03</div><div class="d">固定流程只留顺序真重要的步骤</div></div>
+      <div class="tip"><div class="n">04</div><div class="d">通用工具优先；窄工具当成能力上限看</div></div>
+    </div>
+  </div>
+  <div class="foot">再查一遍可以留在终局验收里，不必写进每一步的仪式。</div>
+</div></body></html>
