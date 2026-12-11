@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/><title>少问三分之一，付款和删除仍先问</title><style>
+:root{--bg:#f3e3cf;--ink:#1d1a17;--terra:#b5472a;--teal:#0f5f5c;--card:#fffaf2;--mute:#6b5e52;--sand:#e7d3ba;}
+*{box-sizing:border-box}html,body{margin:0;width:1500px;height:2000px;overflow:hidden;background:var(--bg)}
+.card{width:1500px;height:2000px;padding:46px 54px;font-family:"Noto Sans CJK SC","Noto Sans SC",sans-serif;color:var(--ink);
+display:flex;flex-direction:column;gap:22px;
+background:radial-gradient(circle at 92% 6%,rgba(181,71,42,.16) 0 170px,transparent 500px),radial-gradient(circle at 4% 94%,rgba(15,95,92,.14) 0 190px,transparent 520px),repeating-linear-gradient(90deg,rgba(29,26,23,.035) 0 1px,transparent 1px 26px),var(--bg);}
+.mono{font-family:"Noto Sans Mono CJK SC","DejaVu Sans Mono",monospace}
+.top{display:flex;gap:12px;align-items:center}
+.cap{font-family:"Noto Sans Mono CJK SC",monospace;font-size:19px;font-weight:900;letter-spacing:.1em;padding:9px 18px;border-radius:999px;background:var(--teal);color:#f4fffd}
+.cap.p{background:var(--terra);color:#fff7f2}
+.cap.o{background:transparent;border:2px solid rgba(29,26,23,.35);color:var(--ink)}
+h1{margin:6px 0 0;font-size:78px;line-height:1.08;font-weight:900;letter-spacing:-.03em}
+h1 em{font-style:normal;color:var(--terra)}
+.sub{font-size:28px;font-weight:700;color:#4a3f36;line-height:1.4}
+.hero{display:grid;grid-template-columns:520px 1fr;gap:22px}
+.big{background:var(--terra);color:#fff8f3;border-radius:22px;padding:30px 34px;display:flex;flex-direction:column;justify-content:space-between}
+.big .n{font-family:"Noto Sans Mono CJK SC",monospace;font-size:150px;font-weight:900;line-height:1;letter-spacing:-.05em}
+.big .t{font-size:32px;font-weight:800;line-height:1.35;margin-top:14px}
+.big .s{font-size:22px;opacity:.9;margin-top:10px;line-height:1.4}
+.gates{display:flex;flex-direction:column;gap:14px}
+.gate{background:var(--card);border-radius:18px;padding:20px 26px;display:grid;grid-template-columns:190px 1fr;gap:18px;align-items:center;border-left:12px solid var(--teal)}
+.gate.warn{border-left-color:var(--terra)}
+.gate .tag{font-size:30px;font-weight:900}
+.gate .d{font-size:25px;line-height:1.4;font-weight:600;color:#2c2621}
+.gate .d b{color:var(--terra)}
+.sec{background:var(--card);border-radius:20px;padding:24px 28px}
+.sec .k{font-family:"Noto Sans Mono CJK SC",monospace;font-size:17px;font-weight:900;letter-spacing:.14em;color:var(--teal);margin-bottom:14px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.f{background:var(--sand);border-radius:14px;padding:16px 18px}
+.f .v{font-size:40px;font-weight:900;color:var(--teal);line-height:1.1}
+.f .l{font-size:21px;font-weight:700;margin-top:6px;line-height:1.35}
+.tl{display:grid;grid-template-columns:1fr 70px 1fr 70px 1fr;align-items:stretch;gap:6px}
+.st{background:var(--sand);border-radius:14px;padding:16px 18px}
+.st.hot{background:var(--teal);color:#f4fffd}
+.st .d{font-family:"Noto Sans Mono CJK SC",monospace;font-size:22px;font-weight:900}
+.st .t{font-size:23px;font-weight:700;margin-top:6px;line-height:1.35}
+.arr{display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:var(--terra)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{background:var(--card);border-radius:18px;padding:22px 26px}
+.box .k{font-family:"Noto Sans Mono CJK SC",monospace;font-size:17px;font-weight:900;letter-spacing:.14em;color:var(--terra);margin-bottom:10px}
+.box ul{margin:0;padding-left:26px}
+.box li{font-size:24px;line-height:1.45;font-weight:600;margin:6px 0}
+.bound{border-left:10px solid var(--mute);padding:6px 0 6px 22px;font-size:22px;line-height:1.45;color:#3d342c;font-weight:600}
+.foot{background:var(--ink);color:#fbf4ea;border-radius:20px;padding:26px 32px;font-size:30px;font-weight:800;line-height:1.4}
+.foot span{color:#f2b28f}
+.src{font-family:"Noto Sans Mono CJK SC",monospace;font-size:18px;color:#5a4d42;text-align:right}
+</style></head><body><div class="card">
+<div class="top"><span class="cap">ANTHROPIC · CLAUDE DUET</span><span class="cap p">结束研究预览</span><span class="cap o">2026-12-10</span></div>
+<h1>少问三分之一，<br><em>付款和删除仍先问</em></h1>
+<div class="sub">Duet 是不等你开口就去看邮件、日历、接手任务的主动型工作 agent。这次放开后，它问得更少了，哪些动作仍要你点头，官方分得很清楚。</div>
+
+<div class="hero">
+  <div class="big"><div><div class="n">−1/3</div><div class="t">邮件、日历、文档相关工作，开工前询问大约少了三分之一</div></div><div class="s">需要你决定时，会附上一条建议，方便快速拍板。</div></div>
+  <div class="gates">
+    <div class="gate"><div class="tag">常规工作</div><div class="d">邮件、日历、文档：询问减少。可以给它常驻规则，比如某个 Slack 频道的更新不用先问。</div></div>
+    <div class="gate warn"><div class="tag">高风险动作</div><div class="d">付款、删除：<b>仍设计成先请你批准</b>。发邮件、付款前，另有一个分类器核对动作是否符合你的要求。</div></div>
+    <div class="gate warn"><div class="tag">定时任务</div><div class="d">changelog 写明：跑你已经排好的任务时，<b>它不会每次都先问</b>。</div></div>
+  </div>
+</div>
+
+<div class="sec"><div class="k">开放范围</div>
+<div class="facts">
+ <div class="f"><div class="v">150+</div><div class="l">国家可用，无等候名单</div></div>
+ <div class="f"><div class="v">4 档</div><div class="l">Pro / Max / Ultra / Team</div></div>
+ <div class="f"><div class="v">3 地</div><div class="l">EEA、英国、瑞士暂不支持</div></div>
+ <div class="f"><div class="v">15,000+</div><div class="l">Marketplace 连接器与插件</div></div>
+</div></div>
+
+<div class="sec"><div class="k">时间线</div>
+<div class="tl">
+ <div class="st"><div class="d">研究预览</div><div class="t">先面向创业公司、创始人和小企业打磨判断</div></div>
+ <div class="arr">→</div>
+ <div class="st hot"><div class="d">12 月 10 日</div><div class="t">结束预览，iOS / Android / Mac / 网页可用</div></div>
+ <div class="arr">→</div>
+ <div class="st"><div class="d">12 月 17 日</div><div class="t">Team 计划默认打开；所有者可提前开或一直关</div></div>
+</div></div>
+
+<div class="two">
+ <div class="box"><div class="k">这一版还改了什么</div><ul>
+  <li>默认跑 Opus 5.5，有自己的云端电脑和浏览器</li>
+  <li>能开 Claude Code 会话，也能给正在跑的会话发消息</li>
+  <li>浏览器过程可以看、随时接手，做完登录或付款再交回</li>
+  <li>进行中、已保存、已完成的任务集中在 Tasks 页</li>
+ </ul></div>
+ <div class="box"><div class="k">接进团队前先定</div><ul>
+  <li>哪些常规动作允许它直接做</li>
+  <li>哪些定时任务会在没人确认时跑</li>
+  <li>17 日默认打开后，要不要改回关闭</li>
+  <li>用量和 Claude、Claude Code 共用同一份额度</li>
+ </ul></div>
+</div>
+
+<div class="bound">读数边界：三分之一是官方对邮件、日历、文档相关工作开工前询问频率的描述，没有公布具体统计口径；本文按官方文章和 changelog 整理，未实际使用测试。</div>
+<div class="foot">少问的是常规步骤。<span>付款、删除和定时任务，要分开看各自的确认规则。</span></div>
+<div class="src">claude.com/resources/articles/claude-duet-waitlist-lifted · claude.com/changelog/claude-duet-out-of-research-preview</div>
+</div></body></html>
